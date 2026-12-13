@@ -88,7 +88,7 @@ nav button[aria-selected=true]{color:#fff;background:var(--pink)}
     <div class="card">
       <h3>So funktioniert die App</h3>
       <ul>
-        <li><b>Tour:</b> Oben steht, wo wir gerade sind. Bei jedem Stopp gibt's ein bisschen Wissen, ein Gimmick und eine Foto-Challenge. Weiterschalten machen nur Jojo und Anna, bei dir springt es automatisch mit.</li>
+        <li><b>Tour:</b> Oben steht, wo wir gerade sind. Bei jedem Stopp gibt's ein bisschen Wissen, eine Puppen-Mission und eine Foto-Challenge. Weiterschalten machen nur Jojo und Anna, bei dir springt es automatisch mit.</li>
         <li><b>Zu-laut-Zähler:</b> Wenn Michelle zu laut ist, drück den Knopf. Alle sehen den Stand live.</li>
         <li><b>Karte:</b> Die Route in Google Maps und wo du gerade bist.</li>
         <li><b>Fotos:</b> Foto zur Challenge hochladen, alle sehen es sofort. Chrissy postet die besten auf Instagram.</li>
@@ -160,13 +160,13 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:800;color:var(--pink)
     <h3 class="cond" style="font-size:21px;color:var(--pink);margin-top:12px">Eure Aufgabe auf der Tour</h3>
     <ul style="margin:6px 0 0;padding-left:18px">
       <li><b>Führen:</b> von Stopp zu Stopp und an jedem Stopp den Text vorlesen. Er steht bei euch aufgeklappt, teilt ihn euch auf.</li>
-      <li><b>Spielleitung:</b> Gimmick ansagen und abhaken. Glücksrad-Urteile sind endgültig.</li>
+      <li><b>Spielleitung:</b> Puppen-Mission ansagen und abhaken. Glücksrad-Urteile sind endgültig.</li>
       <li><b>Weiterschalten:</b> Mit „Abgehakt, weiter“ springt die Tour bei allen weiter. Das könnt nur ihr zwei.</li>
       <li><b>Durchzählen:</b> vor dem Start, vor dem Taxi und vor dem Heimweg: 9 Puppen.</li>
     </ul>
     <h3 class="cond" style="font-size:21px;color:var(--pink);margin-top:12px">Was Kai noch von euch braucht</h3>
     <ul style="margin:6px 0 0;padding-left:18px">
-      <li>Alles, was lustig ist: Insider, Sprüche, peinliche Geschichten, Gimmick-Ideen zu jeder Puppe.</li>
+      <li>Alles, was lustig ist: Insider, Sprüche, peinliche Geschichten, Ideen für Puppen-Missionen zu jeder Puppe.</li>
       <li>Passt die Route so? Stopps raus oder rein, andere Bars, andere Zeiten?</li>
       <li>Ob das A Ruína zum Abendessen passt, es ist eher etwas teurer. Wenn ja: für 9 reservieren.</li>
     </ul>
@@ -443,17 +443,17 @@ function renderStops(){const guide=GUIDES.includes(ME);
   return `<article class="card stop ${S.done[i]?'done':''} ${i===S.akt?'akt':''}"><div class="zeit">${esc(s.t)}</div><div>
    <h3>${i+1}. ${esc(s.n)}</h3><div class="muted">${esc(s.k)}</div>
    <details ${guide?'open':''}><summary>${guide?'Euer Text zum Vorlesen':'Was Jojo & Anna erzählen'}</summary><div class="guide">${esc(s.g)}${guide?`<label style="display:flex;gap:10px;align-items:center;margin-top:8px;font-weight:800;min-height:44px"><input type="checkbox" data-prep="${i}" ${PREP[i]?'checked':''} style="width:24px;height:24px;accent-color:var(--pink)"> Sitzt</label>`:''}</div></details>
-   <div class="gim"><b class="cond">Gimmick: ${esc(gk.t)}</b>${esc(gk.x)}
+   <div class="gim"><b class="cond">Puppen-Mission: ${esc(gk.t)}</b>${esc(gk.x)}
     ${gk.meter?`<div class="muted" style="margin-top:6px">${esc(gk.meter)} von 1 bis 10</div><div class="meter"><input type="range" min="1" max="10" value="${m}" data-meter="${i}" aria-label="${esc(gk.meter)}"><output id="mo${i}">${m}</output></div>`:''}
     ${gk.timer?`<div class="uhr" id="uhr${i}">${gk.timer}</div><div class="links" style="justify-content:center;margin-top:4px"><button class="btn" data-timer="${i}">10 Sekunden starten</button></div>`:''}
     ${gk.rad?`<div class="links"><button class="btn" data-go="spiele">Zum Glücksrad</button></div>`:''}
-    <label><input type="checkbox" data-gim="${i}" ${S.gim[i]?'checked':''}> Erledigt</label></div>
+    <label><input type="checkbox" data-gim="${i}" ${S.gim[i]?'checked':''}> Mission erfüllt</label></div>
    ${s.foto?`<div class="gim foto"><b class="cond">Foto-Challenge</b>${esc(s.foto)}<div class="links"><button class="btn" data-foto="${i}">Foto hochladen</button><span class="tag" id="fc${i}">${fotoCount(i)} Fotos</span></div></div>`:''}
    <div class="links"><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.q)}&travelmode=${s.taxi?'driving':'walking'}" target="_blank" rel="noopener">${s.taxi?'Taxi-Strecke':'Hinlaufen'}</a>${chef()?`<button class="btn2" data-hier="${i}">Wir sind hier</button>`:''}</div>
   </div></article>`}).join('')}
 $('stops').addEventListener('change',e=>{const g=e.target.dataset.gim,p=e.target.dataset.prep;
   if(p!=null){PREP[p]=e.target.checked;try{localStorage.setItem('pp-prep',JSON.stringify(PREP))}catch(x){}renderPrep()}
-  if(g!=null){S.gim[g]=e.target.checked;sync('gim');if(e.target.checked)toast('Gimmick erledigt!')}});
+  if(g!=null){S.gim[g]=e.target.checked;sync('gim');if(e.target.checked)toast('Mission erfüllt, Puppe!')}});
 $('stops').addEventListener('input',e=>{const m=e.target.dataset.meter;if(m!=null){S.meter[m]=+e.target.value;$('mo'+m).textContent=e.target.value;sync('meter')}});
 let timerH=null;
 $('stops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
