@@ -92,7 +92,7 @@ nav button[aria-selected=true]{color:#fff;background:var(--pink)}
         <li><b>Zu-laut-Zähler:</b> Wenn Michelle zu laut ist, drück den Knopf. Alle sehen den Stand live.</li>
         <li><b>Karte:</b> Die Route in Google Maps und wo du gerade bist.</li>
         <li><b>Fotos:</b> Foto zur Challenge hochladen, alle sehen es sofort. Chrissi postet die besten auf Instagram.</li>
-        <li><b>Spiele:</b> Glücksrad und Bingo.</li>
+        <li><b>Spiele:</b> Glücksrad, Bingo und die Strafenliste. Jede darf Strafen eintragen.</li>
         <li><b>Puppen:</b> Alle Mädels mit ihren Rollen. Hier kannst du auch ändern, wer du bist.</li>
       </ul>
     </div>
@@ -253,6 +253,15 @@ select{font:inherit;font-weight:800;min-height:44px;border-radius:14px;border:2p
 .rad .btn{margin-top:12px;min-width:200px;font:700 21px Fredoka,sans-serif;min-height:52px}
 .rad.gewinn .name{animation:pop .6s ease}
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.straf{display:grid;gap:6px}
+.sz{display:grid;grid-template-columns:28px minmax(0,1fr) 34px auto auto;gap:8px;align-items:center;background:var(--rosa);border-radius:14px;padding:6px 6px 6px 12px}
+.sz .n{font:700 22px Fredoka,'Arial Rounded MT Bold',sans-serif;color:var(--pink);text-align:right}
+.sz b{font-weight:800}.sz small{display:block;color:var(--grau);font-size:12px}
+.sz button{min-height:40px;padding:0;font-size:20px}
+.sz.top{background:var(--schwarz);color:#fff}.sz.top small{color:#f3bcd6}.sz.top .n{color:var(--pink2)}
+.gruende{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.gruende button{min-height:36px;font-size:13px;padding:0 12px;background:#fff;color:var(--pink);border:2px solid var(--pink)}
+.gruende button.an{background:var(--pink);color:#fff}
 .bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .bingo button{background:var(--rosa);color:var(--ink);font-weight:700;font-size:13px;line-height:1.2;padding:6px;min-height:84px;border-radius:12px}
 .bingo button.an{background:var(--pink);color:#fff}
@@ -276,6 +285,13 @@ select{font:inherit;font-weight:800;min-height:44px;border-radius:14px;border:2p
     <div class="bingo" id="bingo"></div>
     <div class="links"><button class="btn2" id="bingoReset">Neu mischen</button></div>
   </div>
+  <div class="card">
+    <h3 style="font-size:26px">Strafenliste</h3>
+    <p class="muted" style="margin:4px 0 0">Wie bei Ettmann: Wer was verbockt, bekommt eine Strafe. Erst den Grund antippen, dann beim Namen auf +. Rekordhalterin ist traditionell Jojo.</p>
+    <div class="gruende" id="gruende"></div>
+    <div class="straf" id="straf"></div>
+    <div class="muted" id="strafLog" style="margin-top:10px"></div>
+  </div>
 </main>
 
 <!-- PUPPEN -->
@@ -297,7 +313,7 @@ select{font:inherit;font-weight:800;min-height:44px;border-radius:14px;border:2p
   <p class="muted" style="margin:0">Zuhause kegeln die Pegelpuppen bei Ettmann in Lüdinghausen, heute ist die Algarve dran.</p>
   <div class="crew" id="crew"></div>
   <div class="card"><b>Anleitung</b><p class="muted" style="margin:4px 0 10px">Plan und Bedienung nochmal ansehen.</p><button class="btn2" id="introAgain">Anleitung öffnen</button></div>
-  <div class="card" id="resetCard"><b>Daten zurücksetzen</b><p class="muted" style="margin:4px 0 10px">Löscht Häkchen, Zähler, Bingo und Tour-Fortschritt. Für alle.</p><button class="btn2" id="reset" style="border-color:var(--schwarz);color:var(--schwarz)">Alles zurücksetzen</button><div id="resetOk" class="hidden links"><button class="btn" style="background:var(--schwarz)" id="resetJa">Ja, wirklich löschen</button><button class="btn2" id="resetNein">Abbrechen</button></div></div>
+  <div class="card" id="resetCard"><b>Daten zurücksetzen</b><p class="muted" style="margin:4px 0 10px">Löscht Häkchen, Zähler, Strafen, Bingo und Tour-Fortschritt. Für alle.</p><button class="btn2" id="reset" style="border-color:var(--schwarz);color:var(--schwarz)">Alles zurücksetzen</button><div id="resetOk" class="hidden links"><button class="btn" style="background:var(--schwarz)" id="resetJa">Ja, wirklich löschen</button><button class="btn2" id="resetNein">Abbrechen</button></div></div>
 </main>
 
 <nav role="tablist" id="nav">
@@ -341,13 +357,13 @@ const CREW=[
  {id:'carina',name:'Karina',kurz:'Knarre',rolle:'„Knarre“ · Pokerface',info:'Sieht immer aus, als wäre ihr langweilig und als hätte sie keinen Spaß. In Wahrheit hat sie immer eine gute Zeit, alle schätzen sie nur falsch ein.'},
  {id:'anna',name:'Anna',kurz:'Anna',rolle:'Tourguide · Entscheidungsprofi (nicht)',info:'Führt die Tour zusammen mit Jojo und hat diese App mit erstellt. Kann sich ganz schlecht entscheiden. Lieblingsfarbe Flieder, trinkt gern Aperol und Wein und ist großer Schalke-Fan.'},
  {id:'lulu',name:'Lulu',kurz:'Lulu',rolle:'Reiterin · Maggi-Fraktion',info:'Arbeitet bei Maggi, hat ein Pferd und fuhr früher mit Playboy-Felgen durch die Gegend.'},
- {id:'franzi',name:'Franzi',kurz:'Franzi',rolle:'Aufsichtspflicht',info:'Pädagogin durch und durch, kümmert sich um alle und ist einfach total nett und lieb.'},
+ {id:'franzi',name:'Franzi',kurz:'Franzi',rolle:'Aufsichtspflicht',info:'Pädagogin durch und durch, kümmert sich um alle und ist einfach total nett und lieb. Tanzt sehr gern und sehr viel.'},
  {id:'juli',name:'Juli',kurz:'Juli',rolle:'Die Erwachsene vom Dienst',info:'Hat ein Kind und einen Hund und baut mit Markus ein Haus. Sehr erwachsen und trotzdem cool. Heute hat der Mama-Modus Pause.'},
- {id:'jojo',name:'Jojo',kurz:'Jojo',rolle:'Tourguide · Partymaus · Firebeast',info:'Führt die Tour zusammen mit Anna und hat diese App mit erstellt. Richtige Partymaus und das Firebeast der Truppe. Wenn die Stimmung kippt, zündet Jojo nach.'},
+ {id:'jojo',name:'Jojo',kurz:'Jojo',rolle:'Tourguide · Partymaus · Firebeast',info:'Führt die Tour zusammen mit Anna und hat diese App mit erstellt. Richtige Partymaus, das Firebeast der Truppe und auf der Strafenliste immer ganz oben. Wenn die Stimmung kippt, zündet Jojo nach.'},
  {id:'protti',name:'Protti',kurz:'Protti',rolle:'Hausfrau des Jahres · Volleyballerin',info:'Gute Hausfrau und Volleyballerin, isst alles mit Hela Gewürzketchup. Kümmert sich sonst immer um ihren betrunkenen Freund Fabian. Heute hat sie frei.'}
 ];
 const byId=Object.fromEntries(CREW.map(c=>[c.id,c]));
-const GREET={chrissy:'Heute führen Jojo und Anna. Du schaffst das. Vielleicht.',michelle:'Psst, ein bisschen leiser bitte.',carina:'Wir wissen, dass du Spaß hast, Knarre.',anna:'Tourguide-Modus an. Aperol oder Wein? Du hast 10 Sekunden.',lulu:'Pferd versorgt?',franzi:'Heute passt du nur auf dich auf. Versuch es wenigstens.',juli:'Mama-Modus aus.',jojo:'Tourguide-Modus an, Firebeast. Bereit?',protti:'Fabian ist heute nicht dein Problem. Hela eingepackt?'};
+const GREET={chrissy:'Heute führen Jojo und Anna. Du schaffst das. Vielleicht.',michelle:'Psst, ein bisschen leiser bitte.',carina:'Wir wissen, dass du Spaß hast, Knarre.',anna:'Tourguide-Modus an. Aperol oder Wein? Du hast 10 Sekunden.',lulu:'Pferd versorgt?',franzi:'Heute passt du nur auf dich auf und tanzt. Versuch es wenigstens.',juli:'Mama-Modus aus.',jojo:'Tourguide-Modus an, Firebeast. Und heute mal weniger Strafen, ja?',protti:'Fabian ist heute nicht dein Problem. Hela eingepackt?'};
 
 const STOPS=[
  {t:'15:00',n:'Miradouro do Pau da Bandeira',q:'Miradouro do Pau da Bandeira, Albufeira',ll:[37.0871,-8.2476],k:'Treffpunkt mit Blick über Altstadt und Strand.',
@@ -384,8 +400,8 @@ const STOPS=[
   foto:'Taxi-Selfie.'},
  {t:'22:30',n:'The Strip',q:'Avenida Sá Carneiro, Albufeira',ll:[37.0905,-8.2262],k:'Die Partymeile von Albufeira.',
   g:'Offiziell heißt sie Avenida Sá Carneiro, alle sagen nur The Strip. Auf rund 800 Metern reihen sich Neon-Bars, Pubs, Karaoke und Clubs, und das bis in die frühen Morgenstunden.',
-  gim:{t:'Knarre-o-Meter',x:'Wie gelangweilt guckt Karina gerade? Alle bewerten ihren Gesichtsausdruck, danach sagt sie selbst, wie viel Spaß sie wirklich hat. Es wird wie immer nicht zusammenpassen.',meter:'Langeweile-Blick'},
-  foto:'Alle neun unter Neonlicht.'},
+  gim:{t:'Franzis Tanzfläche & Knarre-o-Meter',x:'In der ersten Bar auf der Strip eröffnet Franzi die Tanzfläche und hört erst auf, wenn alle Puppen mittanzen, auch Knarre. Die guckt dabei natürlich gelangweilt. Alle bewerten ihren Blick, danach sagt sie selbst, wie viel Spaß sie wirklich hat. Es wird wie immer nicht zusammenpassen.',meter:'Knarres Langeweile-Blick'},
+  foto:'Franzi auf der Tanzfläche, alle anderen drumherum.'},
  {t:'23:30',n:'Karaoke: Albertus Bar',q:'Albertus Bar, Albufeira',ll:[37.0908,-8.2248],k:'Karaoke-Bar auf der Strip, offen bis spät.',
   g:'Im Albertus ist an den meisten Abenden Karaoke, dazu Sport auf großen Leinwänden. Hier gilt nur eine Regel: Was die Pegelpuppen singen, bleibt auf der Strip.',
   gim:{t:'Firebeast-Auftritt',x:'Jojo eröffnet als Firebeast. Danach bestimmt das Glücksrad ein Duett, Anna darf sich das Lied aber nicht selbst aussuchen, sonst stehen wir morgen noch da.',rad:true},
@@ -396,15 +412,15 @@ const STOPS=[
   foto:'Lulu auf dem Bullen, danach das letzte Gruppenfoto.'}
 ];
 
-const BINGO=['Michelle ist zu laut','Anna kann sich nicht entscheiden','Chrissi läuft vorweg','Knarre guckt gelangweilt, hat aber Spaß','Jojo eröffnet die Tanzfläche','Franzi kümmert sich um eine Fremde','Juli zeigt Baustellen-Fotos','Protti telefoniert mit Fabian','Lulu zeigt ihr Pferd','Lulu redet über Maggi','Chrissi redet über die Arbeit','Jemand sagt „Obrigada“','Aperol Spritz bestellt','Sonnenbrand-Alarm','Junggesellenabschied gesichtet','Cocktail mit Wunderkerze','Eine verliert ihre Sonnenbrille','Möwe klaut Essen','Handy-Akku unter 10 %','Anna findet ein Schalke-Trikot','Wer hat den Zimmerschlüssel?','Jemand sagt „nur noch einen“','Estefania wird kurz vermisst','Estefania ist auf einem Foto','Jemand sagt „Bei Ettmann wär das anders“','Chrissi ändert den Plan','Juli telefoniert mit Markus','Protti räumt hinter jemandem her','Michelle wird gebeten, leiser zu sein','Franzi verteilt Wasser','Jemand verwechselt Obrigado und Obrigada','Fremde fragen, ob wir ein JGA sind','Kellner bringt die falsche Bestellung','Eine Puppe weint vor Lachen','Jemand singt im Taxi','Jemand zieht die Schuhe aus','Rodeo-Bulle besiegt eine Puppe','Gruppen-Selfie mit Fremden','Jemand kauft einen Hut oder Fächer','Pastel de Nata gegessen','Protti packt Hela aus','Protti will Hela auf den Fisch'];
-const AUFGABEN=['muss einen Bissen mit Prottis Hela probieren','gibt die nächste Runde aus','singt beim Karaoke ein Lied ihrer Wahl','trifft eine Entscheidung für Anna','gibt Michelle eine Flüsterstunde','macht das nächste Gruppenfoto','bestellt die nächste Runde auf Portugiesisch','holt für alle Wasser','erzählt ihre peinlichste Urlaubsgeschichte','darf bestimmen, wer die Runde zahlt','macht ein Kompliment an jede Puppe','tanzt den nächsten Song mit Jojo','muss Karina zum Lachen bringen'];
+const BINGO=['Michelle ist zu laut','Anna kann sich nicht entscheiden','Chrissi läuft vorweg','Knarre guckt gelangweilt, hat aber Spaß','Jojo eröffnet die Tanzfläche','Franzi kümmert sich um eine Fremde','Juli zeigt Baustellen-Fotos','Protti telefoniert mit Fabian','Lulu zeigt ihr Pferd','Lulu redet über Maggi','Chrissi redet über die Arbeit','Jemand sagt „Obrigada“','Aperol Spritz bestellt','Sonnenbrand-Alarm','Junggesellenabschied gesichtet','Cocktail mit Wunderkerze','Eine verliert ihre Sonnenbrille','Möwe klaut Essen','Handy-Akku unter 10 %','Anna findet ein Schalke-Trikot','Wer hat den Zimmerschlüssel?','Jemand sagt „nur noch einen“','Estefania wird kurz vermisst','Estefania ist auf einem Foto','Jemand sagt „Bei Ettmann wär das anders“','Chrissi ändert den Plan','Juli telefoniert mit Markus','Protti räumt hinter jemandem her','Michelle wird gebeten, leiser zu sein','Franzi verteilt Wasser','Jemand verwechselt Obrigado und Obrigada','Fremde fragen, ob wir ein JGA sind','Kellner bringt die falsche Bestellung','Eine Puppe weint vor Lachen','Jemand singt im Taxi','Jemand zieht die Schuhe aus','Rodeo-Bulle besiegt eine Puppe','Gruppen-Selfie mit Fremden','Jemand kauft einen Hut oder Fächer','Pastel de Nata gegessen','Protti packt Hela aus','Jojo kassiert eine Strafe','Franzi tanzt (schon wieder)','Franzi tanzt allein, bis jemand mitmacht','Jemand überholt Jojo auf der Strafenliste','Protti will Hela auf den Fisch'];
+const AUFGABEN=['muss den nächsten Song mit Franzi durchtanzen','muss einen Bissen mit Prottis Hela probieren','gibt die nächste Runde aus','singt beim Karaoke ein Lied ihrer Wahl','trifft eine Entscheidung für Anna','gibt Michelle eine Flüsterstunde','macht das nächste Gruppenfoto','bestellt die nächste Runde auf Portugiesisch','holt für alle Wasser','erzählt ihre peinlichste Urlaubsgeschichte','darf bestimmen, wer die Runde zahlt','macht ein Kompliment an jede Puppe','tanzt den nächsten Song mit Jojo','muss Karina zum Lachen bringen'];
 
 /* ---------- DATEN ---------- */
 const KEY='pp-state-v1',MEKEY='pp-me';
 const DB={load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}},
   getMe(){try{return localStorage.getItem(MEKEY)}catch(e){return null}},setMe(id){try{localStorage.setItem(MEKEY,id)}catch(e){}}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fresh=()=>({akt:0,done:{},gim:{},meter:{},z:0,zLog:{},bingo:shuffle(BINGO).slice(0,16),bingoOn:[]});
+const fresh=()=>({akt:0,done:{},gim:{},meter:{},z:0,zLog:{},strafen:{},strafLog:{},bingo:shuffle(BINGO).slice(0,16),bingoOn:[]});
 let S=Object.assign(fresh(),DB.load()||{});
 let ME=DB.getMe();if(ME&&!byId[ME])ME=null;
 const save=()=>DB.save(S);
@@ -415,12 +431,12 @@ const ini=n=>n.slice(0,2).toUpperCase();
 const chef=()=>CHEF.includes(ME);
 
 let fb=null,fotoRef=null;
-const SHARED=['akt','done','gim','meter','z','zLog','bingo','bingoOn'];
+const SHARED=['akt','done','gim','meter','z','zLog','strafen','strafLog','bingo','bingoOn'];
 const shared=()=>Object.fromEntries(SHARED.map(k=>[k,S[k]]));
 const norm=v=>Array.isArray(v)?Object.fromEntries(v.map((x,i)=>[i,x]).filter(([,x])=>x!=null)):(v||{});
 const arr=v=>v?Object.values(v).filter(x=>x!=null):[];
 function sync(...keys){save();if(fb)for(const k of keys)fb.child(k).set(S[k]??null)}
-function applyRemote(v){S.akt=v.akt??0;S.done=norm(v.done);S.gim=norm(v.gim);S.meter=norm(v.meter);S.z=v.z||0;S.zLog=v.zLog||{};
+function applyRemote(v){S.akt=v.akt??0;S.done=norm(v.done);S.gim=norm(v.gim);S.meter=norm(v.meter);S.z=v.z||0;S.zLog=v.zLog||{};S.strafen=v.strafen||{};S.strafLog=v.strafLog||{};
   if(v.bingo)S.bingo=arr(v.bingo);S.bingoOn=arr(v.bingoOn);save()}
 const loadJs=src=>new Promise((ok,err)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=err;document.head.appendChild(t)});
 async function initFirebase(){if(!FIREBASE_CONFIG)return;
@@ -429,7 +445,7 @@ async function initFirebase(){if(!FIREBASE_CONFIG)return;
     fotoRef.limitToLast(300).on('child_added',x=>{FOTOS[x.key]=x.val();fotosChanged()});fotoRef.on('child_removed',x=>{delete FOTOS[x.key];fotosChanged()});
     db.ref('.info/connected').on('value',x=>{$('live').textContent=x.val()?'● Live':'Offline';$('live').style.color=x.val()?'#7dffb0':'#f3bcd6'});
     fb.on('value',snap=>{const v=snap.val();if(!v){fb.set(shared());return}applyRemote(v);
-      renderHero();renderZ();if(document.activeElement?.type!=='range')renderStops();renderBingo();updMap()});
+      renderHero();renderZ();if(document.activeElement?.type!=='range')renderStops();renderBingo();renderStraf();updMap()});
   }catch(e){toast('Datenbank nicht erreichbar, läuft lokal weiter')}}
 let PREP={};try{PREP=JSON.parse(localStorage.getItem('pp-prep'))||{}}catch(e){}
 
@@ -551,6 +567,19 @@ function drehen(){if(spinning)return;spinning=true;$('radSek').classList.remove(
   const fertig=()=>{$('radName').textContent=ziel.name;$('radAuf').textContent=`${ziel.kurz} ${auf}`;$('radSek').classList.add('gewinn');spinning=false;try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)fertig();else setTimeout(fertig,5300)}
 $('radBtn').onclick=drehen;$('nabe').onclick=drehen;
+const GRUENDE=['Zu laut','Zu spät','Vorweggelaufen','Handy am Tisch','Glas umgekippt','Kann sich nicht entscheiden','Estefania vergessen','Pumpe beim Kegeln','Einfach so'];
+let GRUND=GRUENDE[0];
+function renderStraf(){$('gruende').innerHTML=GRUENDE.map(g=>`<button class="${g===GRUND?'an':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+  const st=S.strafen||{},L=CREW.slice().sort((a,b)=>(st[b.id]||0)-(st[a.id]||0)),max=Math.max(0,...CREW.map(c=>st[c.id]||0));
+  $('straf').innerHTML=L.map((c,i)=>{const n=st[c.id]||0,top=n>0&&n===max;return `<div class="sz ${top?'top':''}"><span class="cond" style="font-size:16px">${i+1}</span><span><b>${esc(c.name)}</b>${top?'<small>Strafenkönigin</small>':''}</span><span class="n">${n}</span>${chef()?`<button class="btn2" style="width:44px" data-s="${c.id}" data-d="-1" aria-label="${esc(c.kurz)} eine Strafe weniger">−</button>`:'<span></span>'}<button class="btn" style="width:44px" data-s="${c.id}" data-d="1" aria-label="${esc(c.kurz)} Strafe geben">+</button></div>`}).join('');
+  const lg=Object.values(S.strafLog||{}).sort((a,b)=>b.t-a.t).slice(0,3);
+  $('strafLog').textContent=lg.length?'Zuletzt: '+lg.map(x=>`${byId[x.wer]?.kurz||'?'} (${x.g}, eingetragen von ${byId[x.von]?.kurz||'?'})`).join(' · '):'Noch keine Strafen. Das bleibt nicht lange so.'}
+$('gruende').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;GRUND=b.dataset.g;renderStraf()});
+$('straf').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;if(!ME){$('wer').classList.remove('hidden');return}
+  const id=b.dataset.s,d=+b.dataset.d,v=(S.strafen[id]||0)+d;if(v<0)return;
+  S.strafen[id]=v;let e2=null;if(d>0){e2={wer:id,g:GRUND,von:ME,t:Date.now()};S.strafLog[e2.t]=e2}save();
+  if(fb){fb.child('strafen/'+id).transaction(x=>Math.max(0,(x||0)+d));if(e2)fb.child('strafLog').push(e2)}
+  renderStraf();if(d>0)toast(id==='jojo'?'Strafe für Jojo. Überraschung!':`Strafe für ${byId[id].kurz}: ${GRUND}`)});
 function bingoWins(){const on=new Set(S.bingoOn),L=[];for(let r=0;r<4;r++)L.push([0,1,2,3].map(c=>r*4+c));for(let c=0;c<4;c++)L.push([0,1,2,3].map(r=>r*4+c));L.push([0,5,10,15],[3,6,9,12]);
   return L.filter(l=>l.every(i=>on.has(i)))}
 function renderBingo(){const w=new Set(bingoWins().flat());
@@ -600,7 +629,7 @@ function show(t){document.querySelectorAll('main').forEach(m=>m.classList.toggle
   if(t==='crew')renderCrew();if(t==='fotos'){setFTask();renderInsta();renderGal()}window.scrollTo(0,0)}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
 
-function renderAll(){greet();renderInsta();$('resetCard').classList.toggle('hidden',!chef());renderTour();renderBingo();renderCrew()}
+function renderAll(){greet();renderStraf();renderInsta();$('resetCard').classList.toggle('hidden',!chef());renderTour();renderBingo();renderCrew()}
 if(!ME)$('wer').classList.remove('hidden');else if(!introSeen())showIntro();
 setFTask();renderAll();initFirebase();
 }
