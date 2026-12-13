@@ -3,281 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#004d9d">
-<meta name="apple-mobile-web-app-title" content="Trümmertours">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-title" content="Pegelpuppen">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>Trümmertours – Kieztour St. Pauli</title>
+<title>Pegelpuppen on Tour – Albufeira</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* Königsblau & Weiß – Kieztour-App. Daten liegen lokal (localStorage); DB-Adapter unten im Script. */
-:root{--blau:#004d9d;--tief:#00285a;--hell:#eaf1fa;--ink:#0b1b33;--grau:#5b6b82;--akz:#5aa9ff;--ok:#1f9d55;--rot:#d23c3c}
+/* Pegelpuppen – Kegeltour Albufeira. Schwarz, Weiß und viel Pink wie im Vereinslogo. */
+:root{--pink:#e8097f;--pink2:#ff4fa7;--rosa:#ffe3f0;--hell:#fff4f9;--schwarz:#141414;--ink:#1d1018;--grau:#6e5a66;--flieder:#c9b3ec;--ok:#1f9d55}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{font:16px/1.5 Barlow,system-ui,sans-serif;background:var(--hell);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip}
-h1,h2,h3,.cond{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--akz);outline-offset:2px}
-.btn{background:var(--blau);color:#fff}.btn2{background:#fff;color:var(--blau);border:2px solid var(--blau)}
+body{font:16px/1.5 Nunito,system-ui,sans-serif;background:var(--hell);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip}
+h1,h2,h3,.cond{font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;line-height:1.08;margin:0;font-weight:700}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:800}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pink2);outline-offset:2px}
+.btn{background:var(--pink);color:#fff}.btn2{background:#fff;color:var(--pink);border:2px solid var(--pink)}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 0 #c9d8ec}
+.card{background:#fff;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 3px 0 #f6c6dc}
 .muted{color:var(--grau);font-size:14px}
 .hidden{display:none!important}
+.herzen{height:16px;background:radial-gradient(circle at 8px 8px,var(--pink) 5px,transparent 5.5px) 0 0/22px 16px repeat-x,var(--schwarz)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* Kopf mit Trikot-Streifen */
-header{background:var(--blau);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 0;position:relative}
-header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-bottom:14px}
-header h1{font-size:30px;font-weight:800;text-transform:none}
-header .sub{font-size:14px;opacity:.85}
-.streifen{height:14px;background:repeating-linear-gradient(90deg,#fff 0 28px,var(--blau) 28px 56px)}
-.me{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:0 14px;font-size:14px;white-space:nowrap}
+header{background:var(--schwarz);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 0 0}
+header .wrap{display:flex;align-items:center;gap:12px;padding-bottom:12px}
+header img{width:52px;height:60px;object-fit:contain;flex:none}
+header h1{font-size:30px;color:#fff}header h1 span{color:var(--pink2)}
+header .sub{font-size:14px;color:#ffd1e6}
+.me{background:var(--pink);color:#fff;border-radius:999px;padding:0 14px;font-size:14px;white-space:nowrap;min-height:36px}
+.band{height:10px;background:var(--pink)}
 
-/* Tabs unten */
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--tief);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:1500;touch-action:manipulation}
-nav button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:none;color:#b9cdea;border-radius:0;min-height:62px;font-family:"Barlow Condensed";font-size:17px;letter-spacing:.02em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--schwarz);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:1500;touch-action:manipulation;border-top:4px solid var(--pink)}
+nav button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:none;color:#f3bcd6;border-radius:0;min-height:62px;font-family:Fredoka;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
 nav button svg{width:22px;height:22px}
-nav button[aria-selected=true]{color:#fff;box-shadow:inset 0 4px 0 var(--akz)}
+nav button[aria-selected=true]{color:#fff;background:var(--pink)}
 
-/* Onboarding */
-#wer{position:fixed;inset:0;background:var(--blau);color:#fff;z-index:2000;overflow:auto;padding:calc(28px + env(safe-area-inset-top)) 0 32px}
-#wer h2{font-size:44px;font-weight:800;margin:6px 0 6px}
+#wer,#intro{position:fixed;inset:0;overflow:auto;padding:calc(24px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))}
+#wer{background:var(--schwarz);color:#fff;z-index:2000}
+#wer h2{font-size:40px;margin:6px 0}#wer h2 span{color:var(--pink2)}
 #wer .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-#wer .grid button{background:#fff;color:var(--ink);text-align:left;padding:12px 14px;min-height:72px;display:block}
-#wer .grid b{display:block;font-family:"Barlow Condensed";font-size:22px;color:var(--blau)}
+#wer .grid button{background:#fff;color:var(--ink);text-align:left;padding:12px 16px;min-height:72px;display:block;border-radius:18px}
+#wer .grid b{display:block;font-family:Fredoka;font-size:22px;color:var(--pink)}
 #wer .grid span{font-size:13px;color:var(--grau);font-weight:600}
+#intro{background:var(--rosa);z-index:2100}
+#intro h2{font-size:38px;color:var(--schwarz)}
+#intro h3{font-size:23px;color:var(--pink)}
+#intro ul{margin:8px 0 0;padding-left:20px}#intro li{margin-bottom:6px}
+#intro .rolle{background:var(--pink);color:#fff;border-radius:18px;padding:14px;margin-top:12px}
 </style>
 </head>
 <body>
 
 <div id="wer" class="hidden">
   <div class="wrap">
-    <div class="streifen" style="border-radius:8px"></div>
-    <div class="cond" style="font-size:20px;color:#cfe0f7;margin-top:16px">Trümmertours präsentiert: Kieztour St. Pauli</div>
-    <h2>Glück auf! Wer bist du?</h2>
-    <p style="margin:0;opacity:.9">Einmal antippen, dein Handy merkt sich das. Ändern kannst du es oben rechts.</p>
+    <img src="logo.jpg" alt="Pegelpuppen-Logo" style="width:110px;display:block;margin:0 auto">
+    <h2>Hallo Puppe! <span>Wer bist du?</span></h2>
+    <p style="margin:0;opacity:.9">Einmal antippen, dein Handy merkt sich das. Ändern kannst du es später im Tab „Puppen“.</p>
     <div class="grid" id="werGrid"></div>
   </div>
 </div>
 
 <div id="intro" class="hidden">
-  <style>
-  #intro{position:fixed;inset:0;background:var(--hell);z-index:2100;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))}
-  #intro h2{font-size:40px;font-weight:800;color:var(--tief)}
-  #intro h3{font-size:24px;color:var(--blau);margin-top:4px}
-  #intro ul{margin:8px 0 0;padding-left:20px}#intro li{margin-bottom:6px}
-  #intro .rolle{background:var(--blau);color:#fff;border-radius:14px;padding:14px;margin-top:12px}
-  </style>
   <div class="wrap">
-    <div class="streifen" style="border-radius:8px"></div>
-    <div class="cond" style="font-size:18px;color:var(--blau);margin-top:16px">Trümmertours · Kieztour St. Pauli</div>
-    <h2 id="introHi">Glück auf!</h2>
+    <div class="cond" style="font-size:18px;color:var(--pink)">Pegelpuppen on Tour · Albufeira</div>
+    <h2 id="introHi">Hallo!</h2>
     <div class="rolle" id="introRolle"></div>
-
     <div class="card">
-      <h3 class="cond">Der Plan</h3>
+      <h3>Der Plan</h3>
       <ul>
-        <li><b>Samstag, 12.12., 14:30 Uhr</b> Treffpunkt an den Landungsbrücken.</li>
-        <li>Zu Fuß durch den <b>Alten Elbtunnel</b>, dann rauf zur <b>Davidwache</b>, zur <b>Herbertstraße</b> und auf den Kiez-Weihnachtsmarkt <b>Santa Pauli</b>.</li>
-        <li>Danach die <b>Reeperbahn</b> runter zu Beatles-Platz und Hans-Albers-Platz, dann Kneipen: <b>Zur Ritze, Silbersack, Elbschlosskeller</b>. Open End.</li>
-        <li><b>Tim</b> ist Tourguide und Spielführer. Er erzählt an jedem Stopp was, sagt das Gimmick an und schaltet die Tour weiter.</li>
+        <li><b id="introDatum">Mai 2027</b>, nachmittags bis Open End in Albufeira an der Algarve.</li>
+        <li>Wir starten um <b>15 Uhr</b> am Aussichtspunkt <b>Pau da Bandeira</b>. Von da geht's runter zum Strand, durch den Tunnel und durch die Altstadt.</li>
+        <li>Zum Sonnenuntergang sind wir auf der <b>Bar Street</b>, danach geht's mit dem Taxi auf die <b>Strip</b>, die Partymeile.</li>
+        <li><b>Chrissy</b> führt die Tour. Sie läuft ja eh immer vorweg, heute darf sie es offiziell. <b>Michelle</b> hat als Vorstand das letzte Wort.</li>
       </ul>
     </div>
-
     <div class="card">
-      <h3 class="cond">So funktioniert die App</h3>
+      <h3>So funktioniert die App</h3>
       <ul>
-        <li><b>Tour:</b> Oben steht, wo wir gerade sind. Bei jedem Stopp findest du Tims Text, das Gimmick und eine Foto-Challenge. Weiterschalten macht nur Tim, bei dir springt es automatisch mit.</li>
-        <li><b>Unangenehm-Zähler:</b> Wenn Tim etwas unangenehm ist, drück den roten Knopf. Alle sehen den Stand live.</li>
+        <li><b>Tour:</b> Oben steht, wo wir gerade sind. Bei jedem Stopp gibt's ein bisschen Wissen, ein Gimmick und eine Foto-Challenge. Weiterschalten machen nur Chrissy und Michelle, bei dir springt es automatisch mit.</li>
+        <li><b>Zu-laut-Zähler:</b> Wenn Michelle zu laut ist, drück den Knopf. Alle sehen den Stand live.</li>
         <li><b>Karte:</b> Die Route in Google Maps und wo du gerade bist.</li>
-        <li><b>Fotos:</b> Foto zur Challenge hochladen, alle sehen es sofort. Alex ist Insta-Admin und postet die besten Fotos auf @truemmertours1904.</li>
-        <li><b>Spiele:</b> Kiez-Glücksrad und Kiez-Bingo.</li>
-        <li><b>Crew:</b> Alle Jungs mit ihren Rollen. Hier kannst du auch ändern, wer du bist.</li>
+        <li><b>Fotos:</b> Foto zur Challenge hochladen, alle sehen es sofort. Antippen zum Teilen oder Speichern.</li>
+        <li><b>Spiele:</b> Glücksrad und Bingo.</li>
+        <li><b>Puppen:</b> Alle Mädels mit ihren Rollen. Hier kannst du auch ändern, wer du bist.</li>
       </ul>
     </div>
-
     <div class="card">
-      <h3 class="cond">Drei Regeln</h3>
+      <h3>Vier Regeln</h3>
       <ul>
-        <li>Wer verloren geht: <b>Sammelpunkt Davidwache</b>.</li>
-        <li><b>Herbertstraße und fremde Leute:</b> keine Fotos.</li>
-        <li>Zwischendurch ein Wasser. Tim zählt am Ende durch, und es sollen alle zehn ankommen.</li>
+        <li>Wer verloren geht: <b>Sammelpunkt Altstadtplatz</b> (Largo Engenheiro Duarte Pacheco), auf der Strip vor der ersten Bar.</li>
+        <li>Nie allein unterwegs, immer mindestens zu zweit. Getränke nicht unbeaufsichtigt stehen lassen.</li>
+        <li>Sonnencreme und zwischendurch Wasser. Franzi wird nachfragen.</li>
+        <li>Portugal ist <b>eine Stunde hinter Deutschland</b>. Alle Zeiten in der App sind Ortszeit.</li>
       </ul>
-      <p class="muted" style="margin:10px 0 0">Tipp: Seite im Browser „Zum Home-Bildschirm“ hinzufügen, dann liegt Trümmertours wie eine App auf deinem Handy.</p>
+      <p class="muted" style="margin:10px 0 0">Tipp: Seite im Browser „Zum Home-Bildschirm“ hinzufügen, dann liegt Pegelpuppen wie eine App auf deinem Handy.</p>
     </div>
-    <button class="btn" id="introOk" style="width:100%;min-height:56px;font:800 22px 'Barlow Condensed',sans-serif">Verstanden, Glück auf!</button>
+    <button class="btn" id="introOk" style="width:100%;min-height:56px;font:700 22px Fredoka,sans-serif">Verstanden, los geht's!</button>
   </div>
 </div>
 
 <header>
   <div class="wrap">
-    <div><div class="cond" style="font-size:15px;letter-spacing:.08em;color:#cfe0f7">KIEZTOUR ST. PAULI · 12.12.</div><h1>Trümmertours</h1><div class="sub" id="hallo">Glück auf, Männer</div></div>
-    <div style="display:flex;gap:6px;align-items:center"><span class="me" id="live" style="display:inline-flex;align-items:center;min-height:32px;background:rgba(255,255,255,.08)">Lokal</span><button class="me" id="meBtn" aria-label="Person wechseln">Wer bin ich?</button></div>
+    <img src="logo.jpg" alt="">
+    <div style="flex:1"><h1>Pegel<span>puppen</span></h1><div class="sub" id="hallo">on Tour in Albufeira</div></div>
+    <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><button class="me" id="meBtn" aria-label="Person wechseln">Wer bin ich?</button><span id="live" style="font-size:12px;color:#f3bcd6">Lokal</span></div>
   </div>
-  <div class="streifen"></div>
+  <div class="herzen"></div>
 </header>
 
 <!-- TOUR -->
 <style>
-.hero{background:var(--tief);color:#fff;border-radius:18px;padding:18px;margin:14px 0;display:grid;gap:10px}
-.hero .nr{font-family:"Barlow Condensed";font-size:15px;color:var(--akz);font-weight:600}
-.hero h2{font-size:38px;font-weight:800}
+.hero{background:var(--pink);color:#fff;border-radius:24px;padding:18px;margin:14px 0;display:grid;gap:10px}
+.hero .nr{font-family:Fredoka;font-size:15px;color:#ffe3f0}
+.hero h2{font-size:38px}
 .hero .row{display:flex;gap:8px;flex-wrap:wrap}
-.prog{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--akz);transition:width .4s}
+.prog{height:10px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:#fff;transition:width .4s}
 .stop{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
-.stop .zeit{font-family:"Barlow Condensed";font-weight:800;font-size:20px;color:var(--blau);white-space:nowrap;padding-top:2px}
-.stop h3{font-size:26px;font-weight:800;color:var(--tief)}
+.stop .zeit{font-family:Fredoka;font-size:19px;color:var(--pink);white-space:nowrap;padding-top:3px}
+.stop h3{font-size:25px;color:var(--schwarz)}
 .stop.done h3{color:var(--grau)}
-.stop.akt{outline:3px solid var(--blau)}
-.gim{background:var(--hell);border-left:6px solid var(--blau);border-radius:10px;padding:12px;margin-top:10px}
-.gim b.cond{font-size:20px;color:var(--blau);display:block}
-.gim label{display:flex;gap:10px;align-items:center;margin-top:8px;font-weight:700;min-height:44px}
-.gim input[type=checkbox]{width:24px;height:24px;accent-color:var(--blau)}
-details{margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--blau);min-height:36px;display:flex;align-items:center}
-.guide{background:#fff8d6;border-radius:10px;padding:12px;margin-top:6px}
-.meter{display:flex;gap:10px;align-items:center;margin-top:8px}.meter input{flex:1;accent-color:var(--rot);height:32px}
-.meter output{font-family:"Barlow Condensed";font-size:28px;font-weight:800;color:var(--rot);width:3ch;text-align:right}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.links a,.links button{font-size:14px;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:700}
-.links a{background:var(--hell);color:var(--blau)}
-.tag{display:inline-block;background:var(--hell);color:var(--blau);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;margin-right:4px}
+.stop.akt{outline:3px solid var(--pink)}
+.gim{background:var(--rosa);border-left:6px solid var(--pink);border-radius:12px;padding:12px;margin-top:10px}
+.gim b.cond{font-size:19px;color:var(--pink);display:block}
+.gim.foto{background:#f4f4f4;border-left-color:var(--schwarz)}.gim.foto b.cond{color:var(--schwarz)}
+.gim label{display:flex;gap:10px;align-items:center;margin-top:8px;font-weight:800;min-height:44px}
+.gim input[type=checkbox]{width:24px;height:24px;accent-color:var(--pink)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:800;color:var(--pink);min-height:36px;display:flex;align-items:center}
+.guide{background:#fff;border:2px dashed #f6c6dc;border-radius:12px;padding:12px;margin-top:6px}
+.meter{display:flex;gap:10px;align-items:center;margin-top:8px}.meter input{flex:1;accent-color:var(--pink);height:32px}
+.meter output{font-family:Fredoka;font-size:28px;color:var(--pink);width:3ch;text-align:right}
+.uhr{font-family:Fredoka;font-size:44px;color:var(--pink);text-align:center;margin-top:6px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.links a,.links button{font-size:14px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:800}
+.links a{background:var(--rosa);color:var(--pink)}
+.tag{display:inline-block;background:var(--rosa);color:var(--pink);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin-right:4px}
+.zaehler{background:var(--schwarz);color:#fff;text-align:center}
 </style>
 <main class="wrap" id="tab-tour">
   <section class="hero" id="hero"></section>
-  <section class="card" style="background:var(--rot);color:#fff;text-align:center">
-    <div class="cond" style="font-size:22px">Tim-Unangenehm-Zähler</div>
-    <div class="cond" id="unN" style="font-size:80px;font-weight:800;line-height:1;margin:4px 0">0</div>
-    <button id="unBtn" style="background:#fff;color:var(--rot);font:800 22px 'Barlow Condensed',sans-serif;width:100%;min-height:56px">Das war Tim unangenehm!</button>
-    <div id="unLog" style="font-size:14px;margin-top:10px;opacity:.92"></div>
+  <section class="card zaehler">
+    <div class="cond" style="font-size:22px;color:var(--pink2)" id="zLabel">Michelle, zu laut!</div>
+    <div class="cond" id="zN" style="font-size:80px;line-height:1;margin:4px 0">0</div>
+    <button id="zBtn" class="btn" style="font:700 21px Fredoka,sans-serif;width:100%;min-height:56px">Das war zu laut!</button>
+    <div id="zLog" style="font-size:14px;margin-top:10px;color:#f3bcd6"></div>
   </section>
-  <section class="card hidden" id="timPrep" style="border-top:8px solid var(--blau)">
-    <h2 class="cond" style="font-size:30px;color:var(--tief)">Tims Vorbereitung</h2>
-    <p style="margin:6px 0">Moin Tim, du bist morgen der Chef der Trümmertours. Diesen Bereich siehst nur du. Die anderen bekommen den Link erst morgen, du hast also heute Zeit, alles in Ruhe durchzugehen.</p>
-    <h3 class="cond" style="font-size:22px;color:var(--blau);margin-top:12px">Deine Aufgabe morgen</h3>
+  <section class="card hidden" id="prep" style="border-top:8px solid var(--pink)">
+    <h2 class="cond" style="font-size:28px;color:var(--schwarz)">Chrissys Vorbereitung</h2>
+    <p style="margin:6px 0">Hallo Chrissy, diesen Bereich siehst nur du. Du führst die Tour, wir wissen ja, dass du die Kontrolle eh nicht abgeben kannst.</p>
+    <h3 class="cond" style="font-size:21px;color:var(--pink);margin-top:12px">Deine Aufgabe</h3>
     <ul style="margin:6px 0 0;padding-left:18px">
-      <li><b>Tourguide:</b> Du führst die Truppe von Stopp zu Stopp. An jedem Stopp liest du deinen Text vor, er steht aufgeklappt bei jedem Stopp.</li>
-      <li><b>Spielführer:</b> Du sagst das Gimmick an, passt auf, dass es auch gemacht wird, und hakst es ab. Du drehst das Glücksrad und dein Urteil ist endgültig.</li>
-      <li><b>Taktgeber:</b> Mit „Abgehakt, weiter“ schaltest du die Tour auf den nächsten Stopp, bei allen gleichzeitig. Mit deinen Oberschenkeln gibst du das Tempo vor.</li>
-      <li><b>Bingo-Schiri:</b> Du entscheidest, ob ein Bingo-Feld wirklich passiert ist.</li>
-      <li><b>Zähler:</b> Vor dem Start und vor dem Heimweg zählst du durch: 10 Mann.</li>
+      <li><b>Tourguide:</b> Du führst von Stopp zu Stopp und liest an jedem Stopp den Text vor, er steht bei dir aufgeklappt.</li>
+      <li><b>Spielleitung:</b> Du sagst das Gimmick an und hakst es ab. Glücksrad-Urteile sind endgültig.</li>
+      <li><b>Taktgeberin:</b> Mit „Abgehakt, weiter“ schaltest du die Tour bei allen weiter. Michelle kann das als Vorstand auch.</li>
+      <li><b>Zählerin:</b> Vor dem Start, vor dem Taxi und vor dem Heimweg zählst du durch: 10 Puppen.</li>
     </ul>
-    <p style="margin:10px 0 0">Vorbereitung: Lies dir bis morgen die Texte an den Stopps durch und hake „Sitzt“ ab. Ja, vor der Truppe reden ist unangenehm. Du schaffst das trotzdem.</p>
-    <div class="prog" style="background:var(--hell);margin:8px 0"><i id="timBar" style="background:var(--blau)"></i></div>
-    <div class="muted" id="timStand"></div>
-    <details><summary>Briefing für den Guide</summary><div class="guide"><ul style="margin:0;padding-left:18px">
-      <li>Treffpunkt morgen 14:30 an den Landungsbrücken. Vor dem Start zählst du einmal durch: 10 Mann.</li>
-      <li>Fester Sammelpunkt, falls einer verloren geht: vor der Davidwache.</li>
-      <li>An Bartüren teilst du die Truppe in zwei Fünfergruppen, große Männergruppen werden gern abgewiesen.</li>
-      <li>Herbertstraße: nur von außen zeigen, keine Fotos, weitergehen.</li>
-      <li>Achte auf die Foto-Challenge an jedem Stopp, einer lädt das Foto hoch.</li>
-      <li>An jedem Stopp: erst dein Text, dann das Gimmick, dann „Abgehakt, weiter“. Den Knopf drückst nur du, dann springt die Tour bei allen mit.</li>
-      <li>Wenn du heute was ausprobierst (Bingo, Häkchen), drück danach unter Crew „Alles zurücksetzen“.</li>
-    </ul></div></details>
+    <div class="prog" style="background:var(--rosa);margin:12px 0 6px"><i id="prepBar" style="background:var(--pink)"></i></div>
+    <div class="muted" id="prepStand"></div>
+    <p class="muted" style="margin:8px 0 0">Wenn du vorher etwas ausprobierst, danach unter „Puppen“ auf „Alles zurücksetzen“ drücken.</p>
   </section>
   <div id="stops"></div>
-  <p class="muted">Zeiten sind Richtwerte. Herbertstraße: keine Fotos, nur von außen.</p>
+  <p class="muted">Zeiten sind Ortszeit und nur Richtwerte. Zwischen Bar Street und Strip fahren wir Taxi.</p>
 </main>
 
 <!-- KARTE -->
 <style>
-#map{isolation:isolate;z-index:0;height:52vh;min-height:320px;border-radius:18px;overflow:hidden;background:#cfdcec}
-.pin{background:var(--blau);color:#fff;border:3px solid #fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font:800 15px "Barlow Condensed";box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.pin.done{background:#8aa1bf}.pin.akt{background:var(--rot);transform:scale(1.2)}
-.gmaps{width:100%;height:300px;border:0;border-radius:14px;margin-top:10px;background:#cfdcec}
-select{font:inherit;font-weight:700;min-height:44px;border-radius:10px;border:2px solid var(--blau);padding:0 10px;width:100%;background:#fff;color:var(--ink);font-size:16px}
+#map{isolation:isolate;z-index:0;height:50vh;min-height:320px;border-radius:18px;overflow:hidden;background:#f6d6e5}
+.pin{background:var(--pink);color:#fff;border:3px solid #fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font:700 15px Fredoka,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin.done{background:#b9a3af}.pin.akt{background:var(--schwarz);transform:scale(1.2)}
+.gmaps{width:100%;height:300px;border:0;border-radius:16px;margin-top:10px;background:#f6d6e5}
+select{font:inherit;font-weight:800;min-height:44px;border-radius:14px;border:2px solid var(--pink);padding:0 10px;width:100%;background:#fff;color:var(--ink);font-size:16px}
 </style>
 <main class="wrap hidden" id="tab-karte">
-  <div class="card" id="routeCard">
-    <h3 class="cond" style="font-size:24px;color:var(--tief)">Route zu Fuß</h3>
-    <iframe class="gmaps" id="gRoute" style="height:380px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps Route"></iframe>
-  </div>
-  <div class="links" style="margin-top:0">
-    <a id="routeAll" style="background:var(--blau);color:#fff" target="_blank" rel="noopener">Route in Google Maps öffnen</a>
-    <button class="btn2" id="locBtn">Wo bin ich?</button>
-  </div>
-  <div class="card" style="padding:10px"><div id="map"></div><p class="muted" style="margin:8px 4px 0">Live-Karte: Rot = aktueller Stopp, grau = erledigt.</p></div>
   <div class="card">
-    <h3 class="cond" style="font-size:24px;color:var(--tief)">Einzelner Stopp in Google Maps</h3>
+    <h3 style="font-size:24px">Altstadt zu Fuß</h3>
+    <iframe class="gmaps" id="gRoute" style="height:360px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps Route"></iframe>
+    <div class="links"><a id="routeAll" target="_blank" rel="noopener">Altstadt-Route in Google Maps</a><a id="taxiLink" target="_blank" rel="noopener">Taxi-Strecke zur Strip</a></div>
+  </div>
+  <div class="card" style="padding:10px"><div id="map"></div>
+    <div class="links" style="padding:0 4px"><button class="btn2" id="locBtn">Wo bin ich?</button></div>
+    <p class="muted" style="margin:8px 4px 0">Schwarz = aktueller Stopp, grau = erledigt.</p></div>
+  <div class="card">
+    <h3 style="font-size:24px">Einzelner Stopp</h3>
     <select id="gSel" style="margin-top:10px" aria-label="Stopp wählen"></select>
     <iframe class="gmaps" id="gFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps Stopp"></iframe>
-    <div class="links"><a id="gNav" target="_blank" rel="noopener">Zu Fuß hierhin navigieren</a></div>
+    <div class="links"><a id="gNav" target="_blank" rel="noopener">Hierhin navigieren</a></div>
   </div>
 </main>
 
 <!-- FOTOS -->
 <style>
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:14px 0}
-.gal button{padding:0;border-radius:8px;overflow:hidden;aspect-ratio:1;background:#cfdcec;min-height:0;position:relative}
+.gal button{padding:0;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#f6d6e5;min-height:0;position:relative}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal span{position:absolute;left:4px;bottom:4px;background:rgba(0,40,90,.85);color:#fff;font-size:11px;padding:1px 6px;border-radius:6px;font-weight:600}
-#lb{position:fixed;inset:0;background:rgba(0,16,40,.95);z-index:2500;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+.gal span{position:absolute;left:4px;bottom:4px;background:rgba(232,9,127,.9);color:#fff;font-size:11px;padding:1px 6px;border-radius:6px;font-weight:700}
+#lb{position:fixed;inset:0;background:rgba(10,10,10,.96);z-index:2500;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 #lb img{flex:1;min-height:0;width:100%;object-fit:contain}
-#lb .cap{color:#fff;text-align:center;margin:8px 0;font-weight:600}
+#lb .cap{color:#fff;text-align:center;margin:8px 0;font-weight:700}
 #lb .links{justify-content:center}
-.uplbl{display:inline-flex;align-items:center;justify-content:center;background:var(--blau);color:#fff;border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;cursor:pointer}
+.uplbl{display:inline-flex;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-radius:999px;min-height:48px;padding:0 20px;font-weight:800;cursor:pointer}
 </style>
 <main class="wrap hidden" id="tab-fotos">
   <div class="card">
-    <h3 class="cond" style="font-size:26px;color:var(--tief)">Foto-Challenge</h3>
-    <p class="muted" style="margin:4px 0 10px">Jeder Stopp hat einen Foto-Auftrag. Alle Fotos landen hier für die ganze Trümmertruppe. <span id="fHint"></span></p>
+    <h3 style="font-size:26px">Foto-Challenge</h3>
+    <p class="muted" style="margin:4px 0 10px">Jeder Stopp hat einen Foto-Auftrag. Alle Fotos landen hier für alle Puppen. Foto antippen zum Teilen oder Speichern.</p>
     <select id="fSel" aria-label="Stopp für das Foto"></select>
-    <div class="gim" id="fTask"></div>
-    <div class="links"><label class="uplbl" for="fIn">Foto hochladen</label><a id="insta" class="hidden" target="_blank" rel="noopener">@truemmertours1904 auf Instagram</a></div>
+    <div class="gim foto" id="fTask"></div>
+    <div class="links"><label class="uplbl" for="fIn">Foto hochladen</label><a id="insta" class="hidden" target="_blank" rel="noopener">Unser Instagram</a></div>
     <input type="file" id="fIn" accept="image/*" hidden>
     <div class="muted" id="fStat" style="margin-top:6px"></div>
   </div>
   <div class="gal" id="gal"></div>
-  <p class="muted" id="galLeer">Noch keine Fotos. Fremde Leute bitte nicht fotografieren, an der Herbertstraße gar nichts.</p>
+  <p class="muted" id="galLeer">Noch keine Fotos. Fremde bitte nur fotografieren, wenn sie einverstanden sind.</p>
 </main>
 <div id="lb" class="hidden"><img id="lbImg" alt=""><div class="cap" id="lbCap"></div>
-  <div class="links"><button class="btn" id="lbShare" style="background:#fff;color:var(--blau)">Teilen / Instagram</button><button class="btn2" id="lbSave">Speichern</button><button class="btn2 hidden" id="lbDel" style="color:var(--rot);border-color:var(--rot)">Löschen</button><button class="btn2" id="lbX">Schließen</button></div></div>
+  <div class="links"><button class="btn" id="lbShare">Teilen</button><button class="btn2" id="lbSave">Speichern</button><button class="btn2 hidden" id="lbDel" style="color:#fff;background:var(--schwarz);border-color:#fff">Löschen</button><button class="btn2" id="lbX">Schließen</button></div></div>
 
 <!-- SPIELE -->
 <style>
-.rad{background:var(--tief);color:#fff;border-radius:18px;padding:18px;text-align:center}
-.rad .name{font:800 clamp(40px,12vw,64px)/1 "Barlow Condensed";min-height:64px;margin:10px 0 4px}
-.rad .auf{font-size:19px;min-height:30px;color:#cfe0f7}
-.rad button{background:#fff;color:var(--blau);font:800 22px "Barlow Condensed";margin-top:12px;min-width:180px}
+.rad{background:var(--schwarz);color:#fff;border-radius:24px;padding:18px;text-align:center;border:4px solid var(--pink)}
+.rad .name{font:700 clamp(40px,12vw,62px)/1 Fredoka,sans-serif;min-height:62px;margin:10px 0 4px;color:var(--pink2)}
+.rad .auf{font-size:18px;min-height:30px}
+.rad button{margin-top:12px;min-width:180px;font:700 21px Fredoka,sans-serif}
 .bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.bingo button{background:var(--hell);color:var(--ink);font-weight:600;font-size:13px;line-height:1.2;padding:6px;min-height:84px;border-radius:10px}
-.bingo button.an{background:var(--blau);color:#fff}
-.bingo button.win{background:var(--ok)}
+.bingo button{background:var(--rosa);color:var(--ink);font-weight:700;font-size:13px;line-height:1.2;padding:6px;min-height:84px;border-radius:12px}
+.bingo button.an{background:var(--pink);color:#fff}
+.bingo button.win{background:var(--schwarz);color:#fff}
 </style>
 <main class="wrap hidden" id="tab-spiele">
   <section class="rad" style="margin:14px 0">
-    <h2 style="font-size:30px">Kiez-Glücksrad</h2>
+    <h2 style="font-size:28px">Puppen-Glücksrad</h2>
     <div class="name" id="radName">Wer ist dran?</div>
     <div class="auf" id="radAuf">Drehen und Schicksal annehmen.</div>
-    <button id="radBtn">Drehen</button>
+    <button class="btn" id="radBtn">Drehen</button>
   </section>
   <div class="card">
-    <h3 class="cond" style="font-size:26px;color:var(--tief)">Kiez-Bingo</h3>
-    <p class="muted" style="margin:4px 0 12px">Feld antippen, wenn's passiert. Volle Reihe, Spalte oder Diagonale = Bingo, der Rest zahlt eine Runde Kurze.</p>
+    <h3 style="font-size:26px">Albufeira-Bingo</h3>
+    <p class="muted" style="margin:4px 0 12px">Feld antippen, wenn's passiert. Volle Reihe, Spalte oder Diagonale = Bingo, und die anderen geben einen aus.</p>
     <div class="bingo" id="bingo"></div>
     <div class="links"><button class="btn2" id="bingoReset">Neu mischen</button></div>
   </div>
 </main>
 
-<!-- CREW -->
+<!-- PUPPEN -->
 <style>
 .crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:14px 0}
-.crew article{background:#fff;border-radius:16px;padding:14px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
-.crew .av{width:56px;height:56px;border-radius:50%;background:var(--blau);color:#fff;display:flex;align-items:center;justify-content:center;font:800 24px "Barlow Condensed";border:3px solid #fff;box-shadow:0 0 0 2px var(--blau)}
-.crew h3{font-size:22px;color:var(--tief)}
-.crew .rolle{font-weight:700;color:var(--blau);font-size:14px}
-.crew article.ich{outline:3px solid var(--rot)}
+.crew article{background:#fff;border-radius:20px;padding:14px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
+.crew .av{width:56px;height:56px;border-radius:50%;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;font:700 22px Fredoka,sans-serif;border:3px solid #fff;box-shadow:0 0 0 2px var(--schwarz)}
+.crew h3{font-size:22px}
+.crew .rolle{font-weight:800;color:var(--pink);font-size:14px}
+.crew article.ich{outline:3px solid var(--schwarz)}
 </style>
 <main class="wrap hidden" id="tab-crew">
-  <h2 class="cond" style="font-size:34px;color:var(--tief);margin-top:16px">Die Trümmertours</h2>
+  <h2 style="font-size:34px;margin-top:16px">Die Pegel<span style="color:var(--pink)">puppen</span></h2>
   <p class="muted" style="margin:4px 0 0">Falsch angemeldet? Tipp bei deinem Namen auf „Das bin ich“.</p>
   <div class="crew" id="crew"></div>
   <div class="card"><b>Anleitung</b><p class="muted" style="margin:4px 0 10px">Plan und Bedienung nochmal ansehen.</p><button class="btn2" id="introAgain">Anleitung öffnen</button></div>
-  <div class="card" id="resetCard"><b>Daten zurücksetzen</b><p class="muted" style="margin:4px 0 10px">Löscht Häkchen, Bingo und Tour-Fortschritt. Für alle.</p><button class="btn2" id="reset" style="border-color:var(--rot);color:var(--rot)">Alles zurücksetzen</button><div id="resetOk" class="hidden links"><button class="btn" style="background:var(--rot)" id="resetJa">Ja, wirklich löschen</button><button class="btn2" id="resetNein">Abbrechen</button></div></div>
+  <div class="card" id="resetCard"><b>Daten zurücksetzen</b><p class="muted" style="margin:4px 0 10px">Löscht Häkchen, Zähler, Bingo und Tour-Fortschritt. Für alle.</p><button class="btn2" id="reset" style="border-color:var(--schwarz);color:var(--schwarz)">Alles zurücksetzen</button><div id="resetOk" class="hidden links"><button class="btn" style="background:var(--schwarz)" id="resetJa">Ja, wirklich löschen</button><button class="btn2" id="resetNein">Abbrechen</button></div></div>
 </main>
 
 <nav role="tablist" id="nav">
@@ -285,87 +272,16 @@ select{font:inherit;font-weight:700;min-height:44px;border-radius:10px;border:2p
   <button role="tab" data-t="karte" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Karte</button>
   <button role="tab" data-t="fotos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos</button>
   <button role="tab" data-t="spiele" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>Spiele</button>
-  <button role="tab" data-t="crew" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/></svg>Crew</button>
+  <button role="tab" data-t="crew" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.4 3.2 5 6.6 5c2 0 3.6 1.1 5.4 3 1.8-1.9 3.4-3 5.4-3 3.4 0 5.6 3.4 4.1 6.8C19.5 16.4 12 21 12 21z"/></svg>Puppen</button>
 </nav>
 
-<div id="toast" style="position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tief);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:3000;max-width:90vw;text-align:center;display:none"></div>
+<div id="toast" style="position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--schwarz);color:#fff;padding:12px 18px;border-radius:16px;font-weight:800;z-index:3000;max-width:90vw;text-align:center;display:none;border:2px solid var(--pink)"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 window.addEventListener('error',e=>{try{const t=document.getElementById('toast');t.textContent='Fehler: '+(e.message||'unbekannt')+' (Zeile '+(e.lineno||'?')+')';t.style.display='block'}catch(x){}});
 {
-/* ---------- CREW ---------- */
-const CREW=[
- {id:'tim',name:'Tim Hane',kurz:'Tim',rolle:'Tourguide · Schenkel des Nordens',info:'Vermessungsingenieur, findet eigentlich alles unangenehm und führt euch trotzdem über den Kiez. Brutale Oberschenkel, brutales Tempo, jeder Meter vermessen.'},
- {id:'kai',name:'Kai',kurz:'Kai',rolle:'Bierbeauftragter',info:'Trinkt gern Bier und hat den ganzen Abend geplant.'},
- {id:'kruse',name:'Kruse',kurz:'Kruse',rolle:'Kuschelbär vom Dienst',info:'Großer Teddybär, sehr süß und verheiratet, hat heute aber Ausgang. Wäscht bei der RVM Busse und erkennt einen dreckigen Bus auf 100 Meter.'},
- {id:'lennart',name:'Lennart',kurz:'Lennart',rolle:'Caritas-Beauftragter · Maggi-Fraktion',info:'Ein bisschen von der Caritas und kümmert sich um jeden, der zurückfällt. Arbeitet bei Maggi.'},
- {id:'joel',name:'Joel',kurz:'Joel',rolle:'Kiez-Sheriff',info:'Polizist und Hardcore-Hörer. Hat heute angeblich frei, behält Moritz aber trotzdem im Auge.'},
- {id:'moritz',name:'Moritz Göldner',kurz:'Moritz',rolle:'Stammkunde der Davidwache',info:'Wird gern verhaftet und kennt Handschellen aus der Praxis. Schickt Lea zwischendurch ein Lebenszeichen, damit es daheim friedlich bleibt.'},
- {id:'linus',name:'Linus Göldner',kurz:'Linus',rolle:'Der Maggi-Mann · Maggi-Fraktion',info:'Arbeitet bei Maggi und hat Maggi auf alles. Würzt notfalls auch den Glühwein nach.'},
- {id:'deiters',name:'Deiters',kurz:'Deiters',rolle:'Bart-Kapitän · Ältester im Kader',info:'Eigentlich deutlich zu alt für so eine Tour. Der Bart ist so lang, dass er als Einziger aussieht, als hätte er wirklich mal auf einem Kutter angeheuert.'},
- {id:'alex',name:'Alex Erdmann',kurz:'Alex',rolle:'Schwergewicht · Insta-Admin · Maggi-Fraktion',info:'Schwergewichtsklasse, Fundament der Gruppe und Kollegah-Fan. Arbeitet bei Maggi und postet die besten Fotos auf @truemmertours1904.'},
- {id:'raphi',name:'Raphi',kurz:'Raphi',rolle:'Taschenformat · Kiez-Rookie',info:'Total klein und in manchen Disziplinen noch Rookie. Heute gibt es die Grundausbildung auf dem Kiez. Wird als Erster nach dem Ausweis gefragt und als Letzter im Gedränge gefunden.'}
-];
-const byId=Object.fromEntries(CREW.map(c=>[c.id,c]));
-
-/* ---------- STOPPS ---------- */
-const STOPS=[
- {t:'14:30',n:'Landungsbrücken',foto:'Gruppenfoto mit dem Hafen im Rücken.',q:'St. Pauli Landungsbrücken, Hamburg',ll:[53.5458,9.9690],k:'Treffpunkt am Hafen, erstes Bier am Wasser.',
-  g:'Willkommen bei den Trümmertours, Männer. Hier legen seit über 100 Jahren die Schiffe an. Ab jetzt gilt: Wer zurückfällt, zahlt die nächste Runde.',
-  gim:{t:'Anstoß',x:'Gruppenfoto mit Hafen im Rücken. Kai ruft „Glück auf, Trümmertours!“ und eröffnet mit dem ersten Schluck offiziell den Abend. Bonus: Kruse bewertet als RVM-Profi den ersten Bus, den wir sehen, auf einer Skala von 1 bis 10.'}},
- {t:'14:50',n:'Alter Elbtunnel',foto:'Alle zehn in der Tunnelröhre, Raphi vorne.',q:'Alter Elbtunnel, Hamburg',ll:[53.5455,9.9662],k:'Zu Fuß unter der Elbe durch, drüben Skyline-Blick.',
-  g:'Eröffnet 1911, rund 24 Meter unter der Elbe, gut 400 Meter lang. Autos fahren bis heute mit Fahrstühlen runter. Von der anderen Seite gibt\'s den besten Blick auf Hafen und Elbphilharmonie.',
-  gim:{t:'Tunnel-Echo',x:'In der Röhre einmal gemeinsam „Glück auf!“ brüllen. Raphi läuft vorne, damit er nicht verloren geht.'}},
- {t:'15:45',n:'Davidwache',foto:'Joel nimmt Moritz vor der Wache fest.',q:'Davidwache, Hamburg',ll:[53.5497,9.9604],k:'Die berühmteste Polizeiwache Deutschlands.',
-  g:'Das bekannteste Polizeirevier Deutschlands und Kulisse unzähliger Krimis. Das Revier ist winzig, hat aber eins der höchsten Einsatzaufkommen im Land.',
-  gim:{t:'Die Festnahme',x:'Joel nimmt Moritz vor der Wache fürs Foto fest. Moritz muss nicht rein, er kennt sich da ja aus. Echte Beamte bitte in Ruhe lassen.'}},
- {t:'16:00',n:'Herbertstraße',q:'Herbertstraße, Hamburg',ll:[53.5490,9.9585],k:'Nur kurz vors Tor, keine Fotos.',
-  g:'Die Sichtblenden an beiden Enden gibt es seit der NS-Zeit. Frauen und Jugendliche sollen nicht rein, Fotos sind tabu. Wir zeigen sie nur von außen und gehen weiter.',
-  gim:{t:'Unangenehm-O-Meter',x:'Tim erklärt die Straße, ohne rot zu werden. Die Crew bewertet, wie unangenehm ihm das war.',meter:true}},
- {t:'16:15',n:'Santa Pauli',foto:'Prost mit dem selbstgemixten Glühwein.',q:'Spielbudenplatz, Hamburg',ll:[53.5500,9.9640],k:'Kiez-Weihnachtsmarkt am Spielbudenplatz, Glühwein und Essen.',
-  g:'„Hamburgs geilster Weihnachtsmarkt“, noch bis 23. Dezember. In der Glühweinapotheke mixt man sich seinen eigenen Glühwein, abends gibt\'s Showbühne und Stripzelt.',
-  gim:{t:'Glühwein-Apotheke',x:'Jeder mixt sich seinen Glühwein. Die Maggi-Fraktion (Lennart, Alex, Linus) prüft als Jury, welcher Becher am ehesten noch Würze vertragen könnte. Danach holt sich Kruse eine Gruppenumarmung.'}},
- {t:'18:00',n:'Reeperbahn',foto:'Tim von hinten, Oberschenkel im Fokus.',q:'Reeperbahn, Hamburg',ll:[53.5498,9.9575],k:'Die Meile einmal komplett ablaufen.',
-  g:'Der Name kommt von den Reepschlägern, also Seilmachern. Für ihre Taue brauchten sie eine lange, gerade Bahn. Heute ist die Reeperbahn rund 930 Meter lang. Tim, hattest du richtig geschätzt?',
-  gim:{t:'Schenkel-Tempo',x:'Vor dem Loslaufen schätzt jeder, wie lang die Reeperbahn ist. Tim schätzt als Vermessungsingenieur zuletzt und hat dabei den Ruf zu verlieren. Wer am weitesten daneben liegt, dreht das Glücksrad. Dann gibt Tim mit seinen Oberschenkeln das Tempo vor.',rad:true}},
- {t:'18:15',n:'Beatles-Platz & Große Freiheit',foto:'Die Fab Four in den Stahlsilhouetten.',q:'Beatles-Platz, Hamburg',ll:[53.5504,9.9563],k:'Wo die Beatles groß wurden: Indra, Kaiserkeller.',
-  g:'Die Beatles kamen 1960 als unbekannte Band hierher und spielten im Indra und im Kaiserkeller teils acht Stunden pro Nacht. Der Name Große Freiheit stammt aus der dänischen Zeit Altonas, als hier Religions- und Gewerbefreiheit galt.',
-  gim:{t:'Fab Four',x:'Vier Mann stellen sich in die Stahlsilhouetten auf dem Platz. Deiters ist als Ältester mit Bart automatisch der Spät-Beatle.'}},
- {t:'19:00',n:'Hans-Albers-Platz',foto:'Die ganze Truppe mit Hans Albers.',q:'Hans-Albers-Platz, Hamburg',ll:[53.5490,9.9567],k:'Statue, Kneipen ringsum, erster Bar-Stopp.',
-  g:'Hans Albers war der Hamburger Volksschauspieler und Sänger schlechthin, sein bekanntester Song heißt „Auf der Reeperbahn nachts um halb eins“. Die Statue stammt von Jörg Immendorff.',
-  gim:{t:'Shanty-Pflicht',x:'Glücksrad drehen: Wer getroffen wird, stimmt einen Seemanns-Shanty an. Deiters dirigiert als Bart-Kapitän, alle singen mit.',rad:true}},
- {t:'20:00',n:'Zur Ritze',foto:'Die Truppe vor den gemalten Beinen am Eingang.',q:'Zur Ritze, Reeperbahn 140, Hamburg',ll:[53.5505,9.9545],k:'Kultkneipe mit Boxring im Keller.',
-  g:'Rein geht\'s durch die berühmten gemalten Beine. Im Keller steht ein echter Boxring, in dem schon Profiboxer trainiert haben.',
-  gim:{t:'Kampf des Jahrhunderts',x:'Schwergewicht Alex gegen Taschenformat Raphi. Alex darf mit Kollegah als Einlaufmusik vom Handy einmarschieren, Joel sucht für Raphi was Hardcore aus. Dann Kampfposen-Foto, nur Posen! Kruse ist Ringrichter-Teddy.'}},
- {t:'21:30',n:'Silbersack',foto:'Beweisfoto: Lennart spendiert.',q:'Zum Silbersack, Hamburg',ll:[53.5484,9.9560],k:'Kult-Kaschemme, Absacker Nummer eins.',
-  g:'Eine der ältesten Kiezkneipen, Jukebox, gemischtes Publikum, keine Show. Genau so muss St. Pauli.',
-  gim:{t:'Caritas-Runde',x:'Lennart, ganz Caritas, spendiert dem, der heute am meisten durchgemacht hat, ein Bier. Wer das ist, entscheidet Tim.'}},
- {t:'Open End',n:'Elbschlosskeller',foto:'Letztes Gruppenfoto. Sind alle zehn drauf?',q:'Elbschlosskeller, Hamburg',ll:[53.5517,9.9540],k:'Rund um die Uhr offen, nur kurz und nur als letzter Stopp.',
-  g:'Hat rund um die Uhr geöffnet und gilt als härteste Kneipe Hamburgs. Wir trinken einen, schauen uns das an und gehen gemeinsam.',
-  gim:{t:'Letzter Mann steht',x:'Die Crew wählt per Handzeichen den Mann des Abends. Danach zählt Tim durch, ob alle zehn noch da sind.'}}
-];
-
-const BINGO=['Tim sagt „unangenehm“','Raphi wird nach dem Ausweis gefragt','Die Maggi-Fraktion fachsimpelt über Würze','Kruse bewertet einen Bus','Moritz schreibt Lea','Moritz redet mit Polizei','Joel erklärt ungefragt Polizei-Regeln','Kruse umarmt einen Fremden','Jemand kommentiert Deiters\' Bart','Junggesellenabschied gesichtet','St.-Pauli-Totenkopf gesehen','Jemand im Schalke-Trikot','Einer verläuft sich','Lennart zahlt für wen anders','Alex rappt Kollegah','Joel fordert Hardcore','Tim schätzt eine Entfernung','Deiters wird für den Vater von jemandem gehalten','Kai bestellt, bevor er sitzt','Türsteher lässt uns nicht rein','Glücksrad trifft Tim'];
-const AUFGABEN=['vermisst mit Tim die nächste Kneipe in Schritten','lässt einen Song seiner Wahl laufen, Kollegah und Hardcore inklusive','zahlt die nächste Runde','stimmt einen Shanty an','hält eine Rede auf Tims Oberschenkel','macht das nächste Gruppenfoto','muss Lennart einen Kurzen spendieren','holt für alle eine Runde Wasser','muss Tim umarmen. Unangenehm!','darf bestimmen, wer die Runde zahlt','erzählt die peinlichste Geschichte des Jahres','trinkt den nächsten Schluck mit links'];
-
-/* ---------- DATEN (später durch Firebase/Supabase ersetzen) ---------- */
-const KEY='kiez-state-v1',MEKEY='kiez-me';
-const DB={
-  load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},
-  save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}},
-  getMe(){try{return localStorage.getItem(MEKEY)}catch(e){return null}},
-  setMe(id){try{localStorage.setItem(MEKEY,id)}catch(e){}}
-};
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fresh=()=>({akt:0,done:{},gim:{},meter:{},beers:Object.fromEntries(CREW.map(c=>[c.id,0])),stopBeers:{},unang:0,unangLog:{},bingo:shuffle(BINGO).slice(0,16),bingoOn:[]});
-let S=Object.assign(fresh(),DB.load()||{});
-for(const c of CREW) if(S.beers[c.id]==null) S.beers[c.id]=0;
-let ME=DB.getMe();
-const save=()=>DB.save(S);
-
-/* ===== EINSTELLUNGEN: hier eintragen ===== */
-const GMAPS_KEY='';            // Google Maps Embed API Key (optional, für die echte Fußroute)
+/* ===== EINSTELLUNGEN ===== */
 const FIREBASE_CONFIG={
   apiKey:"AIzaSyA_DB7LjzisLyUFQb-Lx66BwCo_0LVK-y0",
   authDomain:"kiez-tour.firebaseapp.com",
@@ -374,108 +290,184 @@ const FIREBASE_CONFIG={
   storageBucket:"kiez-tour.firebasestorage.app",
   messagingSenderId:"82521173978",
   appId:"1:82521173978:web:a024334b23542ad01e9ae3"
-};    // Firebase-Config-Objekt einfügen, dann läuft alles live für alle
-const ROOM='kieztour-2026-12-12';
-const INSTA='truemmertours1904';const INSTA_ADMIN='alex';               // Instagram-Name ohne @, z.B. 'kieztour_jungs'
-const START=new Date('2026-12-12T14:30:00+01:00');
-/* ========================================= */
+};
+const GMAPS_KEY='';                 // optional: Google Maps Embed API Key
+const ROOM='pegelpuppen-albufeira-2027';
+const START=null;                   // Datum folgt, z.B. new Date('2027-05-15T15:00:00+01:00')
+const DATUM_TEXT='Mai 2027';
+const INSTA='';                     // Instagram-Name ohne @, falls ihr einen habt
+const GUIDE='chrissy';
+const CHEF=['chrissy','michelle'];  // dürfen weiterschalten und zurücksetzen
+/* ========================= */
 
-let fb=null;
-const SHARED=['akt','done','gim','meter','beers','stopBeers','bingo','bingoOn','unang','unangLog'];
+const CREW=[
+ {id:'chrissy',name:'Chrissy',kurz:'Chrissy',rolle:'Tourguide · Planungstalent',info:'Sehr schlau, totales Planungstalent und arbeitet bei REMONDIS. Läuft immer vorweg, kann ganz schlecht die Kontrolle abgeben und ist auf jeder Party die Letzte. Heute führt sie offiziell.'},
+ {id:'michelle',name:'Michelle',kurz:'Michelle',rolle:'Vorstand · Megafon',info:'Chefin der Pegelpuppen mit sehr lautem Organ. Redet immer etwas zu laut, manchmal so, dass es unangenehm wird. Lustig ist es trotzdem immer.'},
+ {id:'carina',name:'Carina',kurz:'Knarre',rolle:'„Knarre“ · Pokerface',info:'Sieht immer aus, als wäre ihr langweilig und als hätte sie keinen Spaß. In Wahrheit hat sie immer eine gute Zeit, alle schätzen sie nur falsch ein.'},
+ {id:'anna',name:'Anna',kurz:'Anna',rolle:'Entscheidungsprofi (nicht)',info:'Kann sich ganz schlecht entscheiden. Lieblingsfarbe Flieder, trinkt gern Aperol und Wein und ist großer Schalke-Fan.'},
+ {id:'lulu',name:'Lulu',kurz:'Lulu',rolle:'Reiterin · Maggi-Fraktion',info:'Arbeitet bei Maggi, hat ein Pferd und fuhr früher mit Playboy-Felgen durch die Gegend.'},
+ {id:'franzi',name:'Franzi',kurz:'Franzi',rolle:'Aufsichtspflicht',info:'Pädagogin durch und durch, kümmert sich um alle und ist einfach total nett und lieb.'},
+ {id:'juli',name:'Juli',kurz:'Juli',rolle:'Die Erwachsene vom Dienst',info:'Hat ein Kind und einen Hund und baut mit Markus ein Haus. Sehr erwachsen und trotzdem cool. Heute hat der Mama-Modus Pause.'},
+ {id:'jojo',name:'Jojo',kurz:'Jojo',rolle:'Partymaus · Firebeast',info:'Richtige Partymaus und das Firebeast der Truppe. Wenn die Stimmung kippt, zündet Jojo nach.'},
+ {id:'protti',name:'Protti',kurz:'Protti',rolle:'Hausfrau des Jahres · Volleyballerin',info:'Gute Hausfrau und Volleyballerin. Kümmert sich sonst immer um ihren betrunkenen Freund Fabian. Heute hat sie frei.'},
+ {id:'chrissi',name:'Chrissi',kurz:'Chrissi',rolle:'Pegelpuppe',info:'Infos folgen.'}
+];
+const byId=Object.fromEntries(CREW.map(c=>[c.id,c]));
+const GREET={chrissy:'Tourguide-Modus an. Heute darfst du offiziell vorweglaufen.',michelle:'Psst, ein bisschen leiser bitte.',carina:'Wir wissen, dass du Spaß hast, Knarre.',anna:'Aperol oder Wein? Du hast 10 Sekunden.',lulu:'Pferd versorgt?',franzi:'Heute passt du nur auf dich auf. Versuch es wenigstens.',juli:'Mama-Modus aus.',jojo:'Firebeast, bereit?',protti:'Fabian ist heute nicht dein Problem.',chrissi:'Bereit für Albufeira?'};
+
+const STOPS=[
+ {t:'15:00',n:'Miradouro do Pau da Bandeira',q:'Miradouro do Pau da Bandeira, Albufeira',ll:[37.0871,-8.2476],k:'Treffpunkt mit Blick über Altstadt und Strand.',
+  g:'Einer der meistfotografierten Aussichtspunkte der Algarve. Von hier seht ihr die ganze Altstadt und den Fischerstrand. Der Name Albufeira kommt aus dem Arabischen und bedeutet so viel wie Burg am Meer.',
+  gim:{t:'Chrissy übernimmt',x:'Chrissy zählt durch: 10 Puppen? Dann wird sie offiziell zur Tourführerin ernannt. Ab jetzt darf sie vorweglaufen, ohne dass jemand meckert.'},
+  foto:'Gruppenfoto mit der Altstadt im Rücken.'},
+ {t:'15:30',n:'Praia dos Pescadores',q:'Praia dos Pescadores, Albufeira',ll:[37.0866,-8.2490],k:'Der Fischerstrand, per Rolltreppe erreichbar.',
+  g:'Der Fischerstrand ist der Hauptstrand der Altstadt. Früher lagen hier die Boote der Fischer, heute erinnert eine Statue der Fischerfamilie daran.',
+  gim:{t:'Strand-Kegeln',x:'Wir sind ein Kegelclub, also wird gekegelt. Neun leere Flaschen oder Becher in den Sand stellen, jede hat einen Wurf. Protti eröffnet als Volleyballerin mit dem ersten Wurf. Wer die meisten trifft, wird Kegelkönigin von Albufeira.'},
+  foto:'Strand-Kegeln in Action, gern mit der Kegelkönigin.'},
+ {t:'16:45',n:'Tunnel & Praia do Peneco',q:'Elevador do Peneco, Albufeira',ll:[37.0864,-8.2545],k:'Durch den Felstunnel zum Strand, mit dem Aufzug wieder hoch.',
+  g:'Der Tunnel verbindet die Altstadt direkt mit dem Strand Praia do Peneco. Wer nicht laufen will, nimmt den Aufzug Elevador do Peneco, der Strand und Altstadt verbindet.',
+  gim:{t:'Team Treppe gegen Team Aufzug',x:'Juli und Franzi führen Team Treppe, der Rest fährt Aufzug. Wer zuerst oben ist, bestimmt das nächste Getränk. Kein Gedrängel im Aufzug, so viele wie erlaubt.'},
+  foto:'Die ganze Truppe im Felstunnel.'},
+ {t:'17:30',n:'Igreja Matriz',q:'Igreja Matriz de Albufeira',ll:[37.0891,-8.2531],k:'Die Hauptkirche der Altstadt.',
+  g:'Die Burg und große Teile der Stadt wurden 1755 durch das Erdbeben und die Flutwelle zerstört. Die klassizistische Hauptkirche wurde Ende des 18. Jahrhunderts an der Stelle der alten Kirche und eines Burgtors neu gebaut. Ihr Glockenturm ist ein Wahrzeichen der Altstadt.',
+  gim:{t:'Kurze Andacht für die Leber',x:'Franzi verkündet als Pädagogin die Benimmregeln für den Abend. Alle sprechen sie einmal laut nach, Michelle natürlich am lautesten.'},
+  foto:'Kirchturm-Selfie mit allen zehn.'},
+ {t:'18:00',n:'Altstadtplatz',q:'Largo Engenheiro Duarte Pacheco, Albufeira',ll:[37.0882,-8.2504],k:'Der Hauptplatz der Altstadt, erster Drink.',
+  g:'Der Largo Engenheiro Duarte Pacheco ist der klassische Treffpunkt der Altstadt. Hier sitzt man draußen und schaut Leuten zu. Sir Harry\'s Bar gibt es hier schon seit den Sechzigern.',
+  gim:{t:'Anna entscheidet',x:'Anna wählt das erste Getränk für alle, Aperol oder Wein, und hat dafür genau 10 Sekunden. Kann sie sich nicht entscheiden, entscheidet Carina, und die guckt dabei natürlich gelangweilt.',timer:10},
+  foto:'Prost mit dem Getränk, das Anna ausgesucht hat.'},
+ {t:'19:00',n:'Abendessen in der Altstadt',q:'Albufeira Old Town',ll:[37.0886,-8.2515],k:'Tisch für zehn, Restaurant folgt.',
+  g:'Albufeira war bis in die 1960er ein Fischerdorf. Fisch vom Grill und Cataplana, ein Eintopf aus der Kupferpfanne, sind hier die Klassiker.',
+  gim:{t:'Mama-Modus aus',x:'Juli ist heute die Erwachsene und verhandelt den Tisch für zehn, danach ist ihr Mama-Modus offiziell aus. Lulu prüft, ob irgendwas Maggi braucht.'},
+  foto:'Die lange Tafel, alle zehn drauf.'},
+ {t:'20:30',n:'Rua Cândido dos Reis',q:'Rua Cândido dos Reis, Albufeira',ll:[37.0885,-8.2493],k:'Die „Bar Street“ der Altstadt zum Sonnenuntergang.',
+  g:'Die Straße heißt bei allen nur Bar Street. Benannt ist sie nach Admiral Cândido dos Reis, einer Schlüsselfigur der Revolution von 1910, die in Portugal die Monarchie stürzte. Heute ist sie eine der lebhaftesten Straßen der Altstadt.',
+  gim:{t:'Dezibel-o-Meter',x:'Michelle bestellt die nächste Runde für alle, und zwar quer durch die Bar. Die Truppe bewertet, wie laut das war.',meter:'Lautstärke'},
+  foto:'Cocktail mit Wunderkerze oder alle zehn vor einer Neon-Bar.'},
+ {t:'22:00',n:'Taxi zur Strip',q:'Avenida Sá Carneiro, Albufeira',ll:[37.0897,-8.2290],k:'Etwa 30 Minuten zu Fuß, mit dem Taxi schnell.',taxi:true,
+  g:'Die Strip liegt im Ortsteil Montechoro, gut eine halbe Stunde zu Fuß von der Altstadt. Für zehn Leute braucht ihr zwei bis drei Taxis.',
+  gim:{t:'Taxi-Lotterie',x:'Das Glücksrad verteilt die Taxis. In jedem Taxi wird eine Frage geklärt, zum Beispiel: Wie sahen Lulus Playboy-Felgen genau aus?',rad:true},
+  foto:'Taxi-Selfie.'},
+ {t:'22:30',n:'The Strip',q:'Avenida Sá Carneiro, Albufeira',ll:[37.0905,-8.2262],k:'Die Partymeile von Albufeira.',
+  g:'Offiziell heißt sie Avenida Sá Carneiro, alle sagen nur The Strip. Auf rund 800 Metern reihen sich Neon-Bars, Pubs, Karaoke und Clubs, und das bis in die frühen Morgenstunden.',
+  gim:{t:'Knarre-o-Meter',x:'Wie gelangweilt guckt Carina gerade? Alle bewerten ihren Gesichtsausdruck, danach sagt sie selbst, wie viel Spaß sie wirklich hat. Es wird wie immer nicht zusammenpassen.',meter:'Langeweile-Blick'},
+  foto:'Alle zehn unter Neonlicht.'},
+ {t:'23:30',n:'Karaoke auf der Strip',q:'Karaoke bar Avenida Sá Carneiro, Albufeira',ll:[37.0908,-8.2248],k:'Bar mit Karaoke, die genaue Bar folgt.',
+  g:'Karaoke gehört auf der Strip dazu. Hier gilt nur eine Regel: Was die Pegelpuppen singen, bleibt auf der Strip.',
+  gim:{t:'Firebeast-Auftritt',x:'Jojo eröffnet als Firebeast. Danach bestimmt das Glücksrad ein Duett, Anna darf sich das Lied aber nicht selbst aussuchen, sonst stehen wir morgen noch da.',rad:true},
+  foto:'Karaoke-Beweisfoto.'},
+ {t:'Open End',n:'Club auf der Strip',q:'Avenida Sá Carneiro, Albufeira',ll:[37.0912,-8.2236],k:'Tanzen bis zum Schluss, Club folgt.',
+  g:'Die Clubs auf der Strip laufen bis in den Morgen. Ab hier gilt: zusammen rein, zusammen raus.',
+  gim:{t:'Letzte Puppe steht',x:'Wer geht als Letzte nach Hause? Alle tippen vorher, Spoiler: Es ist Chrissy. Protti sorgt dafür, dass niemand zurückgelassen wird, schließlich hat sie Übung. Franzi zählt am Ende durch: 10 von 10.'},
+  foto:'Letztes Gruppenfoto. Sind wirklich alle zehn drauf?'}
+];
+
+const BINGO=['Michelle ist zu laut','Anna kann sich nicht entscheiden','Chrissy läuft vorweg','Knarre guckt gelangweilt, hat aber Spaß','Jojo eröffnet die Tanzfläche','Franzi kümmert sich um eine Fremde','Juli zeigt Baustellen-Fotos','Protti telefoniert mit Fabian','Lulu zeigt ihr Pferd','Lulu redet über Maggi','Chrissy redet über die Arbeit','Jemand sagt „Obrigada“','Aperol Spritz bestellt','Sonnenbrand-Alarm','Junggesellenabschied gesichtet','Cocktail mit Wunderkerze','Eine verliert ihre Sonnenbrille','Möwe klaut Essen','Handy-Akku unter 10 %','Anna findet ein Schalke-Trikot','Wer hat den Zimmerschlüssel?','Jemand sagt „nur noch einen“'];
+const AUFGABEN=['gibt die nächste Runde aus','singt beim Karaoke ein Lied ihrer Wahl','trifft eine Entscheidung für Anna','gibt Michelle eine Flüsterstunde','macht das nächste Gruppenfoto','bestellt die nächste Runde auf Portugiesisch','holt für alle Wasser','erzählt ihre peinlichste Urlaubsgeschichte','darf bestimmen, wer die Runde zahlt','macht ein Kompliment an jede Puppe','tanzt den nächsten Song mit Jojo','muss Carina zum Lachen bringen'];
+
+/* ---------- DATEN ---------- */
+const KEY='pp-state-v1',MEKEY='pp-me';
+const DB={load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}},
+  getMe(){try{return localStorage.getItem(MEKEY)}catch(e){return null}},setMe(id){try{localStorage.setItem(MEKEY,id)}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({akt:0,done:{},gim:{},meter:{},z:0,zLog:{},bingo:shuffle(BINGO).slice(0,16),bingoOn:[]});
+let S=Object.assign(fresh(),DB.load()||{});
+let ME=DB.getMe();if(ME&&!byId[ME])ME=null;
+const save=()=>DB.save(S);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const toast=(t,ms=2600)=>{const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',ms)};
+const ini=n=>n.slice(0,2).toUpperCase();
+const chef=()=>CHEF.includes(ME);
+
+let fb=null,fotoRef=null;
+const SHARED=['akt','done','gim','meter','z','zLog','bingo','bingoOn'];
 const shared=()=>Object.fromEntries(SHARED.map(k=>[k,S[k]]));
 const norm=v=>Array.isArray(v)?Object.fromEntries(v.map((x,i)=>[i,x]).filter(([,x])=>x!=null)):(v||{});
 const arr=v=>v?Object.values(v).filter(x=>x!=null):[];
 function sync(...keys){save();if(fb)for(const k of keys)fb.child(k).set(S[k]??null)}
-function bump(path,d){if(fb)fb.child(path).transaction(x=>Math.max(0,(x||0)+d))}
-function applyRemote(v){S.akt=v.akt??0;S.done=norm(v.done);S.gim=norm(v.gim);S.meter=norm(v.meter);
-  S.beers=Object.assign(Object.fromEntries(CREW.map(c=>[c.id,0])),v.beers||{});S.stopBeers=norm(v.stopBeers);
-  if(v.bingo)S.bingo=arr(v.bingo);S.bingoOn=arr(v.bingoOn);S.unang=v.unang||0;S.unangLog=v.unangLog||{};save()}
+function applyRemote(v){S.akt=v.akt??0;S.done=norm(v.done);S.gim=norm(v.gim);S.meter=norm(v.meter);S.z=v.z||0;S.zLog=v.zLog||{};
+  if(v.bingo)S.bingo=arr(v.bingo);S.bingoOn=arr(v.bingoOn);save()}
 const loadJs=src=>new Promise((ok,err)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=err;document.head.appendChild(t)});
 async function initFirebase(){if(!FIREBASE_CONFIG)return;
   try{const V='https://www.gstatic.com/firebasejs/10.12.2/';await loadJs(V+'firebase-app-compat.js');await loadJs(V+'firebase-database-compat.js');
     firebase.initializeApp(FIREBASE_CONFIG);const db=firebase.database();fb=db.ref('rooms/'+ROOM);fotoRef=db.ref('rooms/'+ROOM+'-fotos');
     fotoRef.limitToLast(300).on('child_added',x=>{FOTOS[x.key]=x.val();fotosChanged()});fotoRef.on('child_removed',x=>{delete FOTOS[x.key];fotosChanged()});
-    db.ref('.info/connected').on('value',x=>{$('live').textContent=x.val()?'Live':'Offline';$('live').style.background=x.val()?'#1f9d55':'rgba(255,255,255,.08)'});
+    db.ref('.info/connected').on('value',x=>{$('live').textContent=x.val()?'● Live':'Offline';$('live').style.color=x.val()?'#7dffb0':'#f3bcd6'});
     fb.on('value',snap=>{const v=snap.val();if(!v){fb.set(shared());return}applyRemote(v);
-      renderHero();renderUnang();if(document.activeElement?.type!=='range')renderStops();renderBier();renderBingo();updMap()});
+      renderHero();renderZ();if(document.activeElement?.type!=='range')renderStops();renderBingo();updMap()});
   }catch(e){toast('Datenbank nicht erreichbar, läuft lokal weiter')}}
-const CHEF=['tim','kai'];const chef=()=>CHEF.includes(ME);
-let TIMREAD={};try{TIMREAD=JSON.parse(localStorage.getItem('kiez-tim-read'))||{}}catch(e){}
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const toast=(t,ms=2600)=>{const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',ms)};
-const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+let PREP={};try{PREP=JSON.parse(localStorage.getItem('pp-prep'))||{}}catch(e){}
 
-/* ---------- WER BIN ICH ---------- */
+/* ---------- WER BIN ICH / INTRO ---------- */
 $('werGrid').innerHTML=CREW.map(c=>`<button data-id="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.rolle)}</span></button>`).join('');
-$('werGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ME=b.dataset.id;DB.setMe(ME);$('wer').classList.add('hidden');renderAll();if(!introSeen())showIntro();else toast(`Glück auf, ${byId[ME].kurz}!`)});
-$('meBtn').addEventListener('click',()=>$('wer').classList.remove('hidden'));
-const greet=()=>{const c=byId[ME];if(!c)return;$('meBtn').textContent=c.kurz;
-  const g={tim:'Guide-Modus an. Deine Texte sind aufgeklappt.',kai:'Bierbeauftragter im Dienst.',moritz:'Joel hat dich im Blick. Lea Bescheid gesagt?',joel:'Heute frei. Angeblich.',raphi:'Ausweis griffbereit, Rookie? Heute ist Grundausbildung.',linus:'Maggi eingepackt?',lennart:'Heute schon was Gutes getan?',kruse:'Ehering sitzt? Dann Umarmungen bereithalten.',deiters:'Bart gekämmt, Opa?',alex:'Das Fundament steht. Kollegah auf den Ohren?'};
-  $('hallo').textContent=`Glück auf, ${c.kurz}. ${g[c.id]||''}`};
-
-/* ---------- INTRO ---------- */
-const introSeen=()=>{try{return localStorage.getItem('kiez-intro')==='1'}catch(e){return false}};
-function showIntro(){const c=byId[ME];$('introHi').textContent=c?`Glück auf, ${c.kurz}!`:'Glück auf!';
-  $('introRolle').innerHTML=c?`<div class="cond" style="font-size:16px;opacity:.85">Deine Rolle heute</div><div class="cond" style="font-size:28px;font-weight:800">${esc(c.rolle)}</div><div>${esc(c.info)}</div>`:'';
+const introSeen=()=>{try{return localStorage.getItem('pp-intro')==='1'}catch(e){return false}};
+function showIntro(){const c=byId[ME];$('introHi').textContent=c?`Hallo ${c.kurz}!`:'Hallo!';$('introDatum').textContent=DATUM_TEXT;
+  $('introRolle').innerHTML=c?`<div class="cond" style="font-size:15px;opacity:.85">Deine Rolle heute</div><div class="cond" style="font-size:27px">${esc(c.rolle)}</div><div>${esc(c.info)}</div>`:'';
   $('introRolle').classList.toggle('hidden',!c);$('intro').classList.remove('hidden');$('intro').scrollTop=0}
-$('introOk').onclick=()=>{try{localStorage.setItem('kiez-intro','1')}catch(e){}$('intro').classList.add('hidden');window.scrollTo(0,0);if(ME)toast(`Glück auf, ${byId[ME].kurz}!`)};
+$('introOk').onclick=()=>{try{localStorage.setItem('pp-intro','1')}catch(e){}$('intro').classList.add('hidden');window.scrollTo(0,0);if(ME)toast(`Los geht's, ${byId[ME].kurz}!`)};
+function setMe(id){ME=id;DB.setMe(ME);renderAll()}
+$('werGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setMe(b.dataset.id);$('wer').classList.add('hidden');if(!introSeen())showIntro();else toast(`Hallo ${byId[ME].kurz}!`)});
+$('meBtn').addEventListener('click',()=>$('wer').classList.remove('hidden'));
+const greet=()=>{const c=byId[ME];if(!c)return;$('meBtn').textContent=c.kurz;$('hallo').textContent=`Hallo ${c.kurz}. ${GREET[c.id]||''}`};
 
 /* ---------- TOUR ---------- */
 function renderHero(){const s=STOPS[S.akt],done=Object.keys(S.done).filter(k=>S.done[k]).length;
-  const vor=new Date()<START,dm=Math.max(0,Math.round((START-new Date())/60000));
-  $('hero').innerHTML=`${vor?`<div class="cond" style="font-size:22px;background:#fff;color:var(--blau);border-radius:10px;padding:8px 12px">Start in ${Math.floor(dm/60)} Std ${dm%60} Min · Sa 14:30 Landungsbrücken</div>`:''}<div class="nr">Stopp ${S.akt+1} von ${STOPS.length} · ${esc(s.t)}</div><h2>${esc(s.n)}</h2><div>${esc(s.k)}</div>
+  const vor=START&&new Date()<START,dm=vor?Math.round((START-new Date())/60000):0;
+  $('hero').innerHTML=`${vor?`<div class="cond" style="font-size:20px;background:#fff;color:var(--pink);border-radius:14px;padding:8px 12px">Noch ${Math.floor(dm/1440)} Tage ${Math.floor(dm%1440/60)} Std bis Albufeira</div>`:(!START?`<div class="cond" style="font-size:17px;background:var(--schwarz);border-radius:14px;padding:8px 12px">${esc(DATUM_TEXT)} · genauer Tag folgt</div>`:'')}
+  <div class="nr">Stopp ${S.akt+1} von ${STOPS.length} · ${esc(s.t)}</div><h2>${esc(s.n)}</h2><div>${esc(s.k)}</div>
   <div class="prog" aria-label="Fortschritt"><i style="width:${done/STOPS.length*100}%"></i></div>
-  ${chef()?'':'<div style="font-size:14px;opacity:.8">Tim schaltet die Tour weiter.</div>'}<div class="row ${chef()?'':'hidden'}"><button class="btn2" id="zurueck" style="background:transparent;color:#fff;border-color:#fff">Zurück</button><button class="btn" id="weiter" style="background:#fff;color:var(--blau)">${S.akt<STOPS.length-1?'Abgehakt, weiter':'Tour beenden'}</button></div>`;
-  $('weiter').onclick=()=>{S.done[S.akt]=true;if(S.akt<STOPS.length-1){S.akt++;toast(`Weiter zu: ${STOPS[S.akt].n}`)}else toast('Trümmertours geschafft. Ehrenrunde!');sync('akt','done');renderTour();renderBier();updMap()};
-  $('zurueck').onclick=()=>{if(S.akt>0){S.akt--;sync('akt');renderTour();renderBier();updMap()}}}
-function renderStops(){const guide=ME==='tim';
+  ${chef()?'':`<div style="font-size:14px;opacity:.9">${esc(byId[GUIDE].kurz)} schaltet die Tour weiter.</div>`}
+  <div class="row ${chef()?'':'hidden'}"><button class="btn2" id="zurueck" style="background:transparent;color:#fff;border-color:#fff">Zurück</button><button class="btn" id="weiter" style="background:#fff;color:var(--pink)">${S.akt<STOPS.length-1?'Abgehakt, weiter':'Tour beenden'}</button></div>`;
+  $('weiter').onclick=()=>{S.done[S.akt]=true;if(S.akt<STOPS.length-1){S.akt++;toast(`Weiter zu: ${STOPS[S.akt].n}`)}else toast('Tour geschafft, ihr Puppen!');sync('akt','done');renderTour();updMap()};
+  $('zurueck').onclick=()=>{if(S.akt>0){S.akt--;sync('akt');renderTour();updMap()}}}
+function renderPrep(){const g=ME===GUIDE;$('prep').classList.toggle('hidden',!g);if(!g)return;
+  const n=STOPS.filter((_,i)=>PREP[i]).length;$('prepBar').style.width=n/STOPS.length*100+'%';
+  $('prepStand').textContent=n===STOPS.length?'Alles sitzt. Du bist bereit.':`${n} von ${STOPS.length} Stopps sitzen. Hake bei jedem Text „Sitzt“ ab.`}
+const fotoCount=i=>Object.values(FOTOS).filter(f=>f.stop===i).length;
+function renderStops(){const guide=ME===GUIDE;
   $('stops').innerHTML=STOPS.map((s,i)=>{const gk=s.gim,m=S.meter[i]??5;
-  return `<article class="card stop ${S.done[i]?'done':''} ${i===S.akt?'akt':''}" id="s${i}"><div class="zeit">${esc(s.t)}</div><div>
+  return `<article class="card stop ${S.done[i]?'done':''} ${i===S.akt?'akt':''}"><div class="zeit">${esc(s.t)}</div><div>
    <h3>${i+1}. ${esc(s.n)}</h3><div class="muted">${esc(s.k)}</div>
-      <details ${guide?'open':''}><summary>${guide?'Dein Text, Tim':'Was Tim erzählt'}</summary><div class="guide">${esc(s.g)}${guide?`<label style="display:flex;gap:10px;align-items:center;margin-top:8px;font-weight:700;min-height:44px"><input type="checkbox" data-read="${i}" ${TIMREAD[i]?'checked':''} style="width:24px;height:24px;accent-color:var(--blau)"> Sitzt</label>`:''}</div></details>
+   <details ${guide?'open':''}><summary>${guide?'Dein Text, Chrissy':'Was Chrissy erzählt'}</summary><div class="guide">${esc(s.g)}${guide?`<label style="display:flex;gap:10px;align-items:center;margin-top:8px;font-weight:800;min-height:44px"><input type="checkbox" data-prep="${i}" ${PREP[i]?'checked':''} style="width:24px;height:24px;accent-color:var(--pink)"> Sitzt</label>`:''}</div></details>
    <div class="gim"><b class="cond">Gimmick: ${esc(gk.t)}</b>${esc(gk.x)}
-    ${gk.meter?`<div class="meter"><input type="range" min="1" max="10" value="${m}" data-meter="${i}" aria-label="Unangenehm-Wert"><output id="mo${i}">${m}</output></div>`:''}
+    ${gk.meter?`<div class="muted" style="margin-top:6px">${esc(gk.meter)} von 1 bis 10</div><div class="meter"><input type="range" min="1" max="10" value="${m}" data-meter="${i}" aria-label="${esc(gk.meter)}"><output id="mo${i}">${m}</output></div>`:''}
+    ${gk.timer?`<div class="uhr" id="uhr${i}">${gk.timer}</div><div class="links" style="justify-content:center;margin-top:4px"><button class="btn" data-timer="${i}">10 Sekunden starten</button></div>`:''}
     ${gk.rad?`<div class="links"><button class="btn" data-go="spiele">Zum Glücksrad</button></div>`:''}
     <label><input type="checkbox" data-gim="${i}" ${S.gim[i]?'checked':''}> Erledigt</label></div>
-   ${s.foto?`<div class="gim" style="border-left-color:var(--akz)"><b class="cond">Foto-Challenge</b>${esc(s.foto)}<div class="links"><button class="btn" data-foto="${i}">Foto hochladen</button><span class="tag" id="fc${i}">${fotoCount(i)} Fotos</span></div></div>`:''}
-   <div class="links"><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.q)}&travelmode=walking" target="_blank" rel="noopener">Hinlaufen</a>${chef()?`<button class="btn2" data-hier="${i}">Wir sind hier</button>`:''}</div>
+   ${s.foto?`<div class="gim foto"><b class="cond">Foto-Challenge</b>${esc(s.foto)}<div class="links"><button class="btn" data-foto="${i}">Foto hochladen</button><span class="tag" id="fc${i}">${fotoCount(i)} Fotos</span></div></div>`:''}
+   <div class="links"><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.q)}&travelmode=${s.taxi?'driving':'walking'}" target="_blank" rel="noopener">${s.taxi?'Taxi-Strecke':'Hinlaufen'}</a>${chef()?`<button class="btn2" data-hier="${i}">Wir sind hier</button>`:''}</div>
   </div></article>`}).join('')}
-$('stops').addEventListener('change',e=>{const g=e.target.dataset.gim;const rd=e.target.dataset.read;if(rd!=null){TIMREAD[rd]=e.target.checked;try{localStorage.setItem('kiez-tim-read',JSON.stringify(TIMREAD))}catch(x){}renderPrep()}
-  if(g!=null){S.gim[g]=e.target.checked;sync('gim');if(e.target.checked)toast('Gimmick erledigt. Ehre!')}});
+$('stops').addEventListener('change',e=>{const g=e.target.dataset.gim,p=e.target.dataset.prep;
+  if(p!=null){PREP[p]=e.target.checked;try{localStorage.setItem('pp-prep',JSON.stringify(PREP))}catch(x){}renderPrep()}
+  if(g!=null){S.gim[g]=e.target.checked;sync('gim');if(e.target.checked)toast('Gimmick erledigt!')}});
 $('stops').addEventListener('input',e=>{const m=e.target.dataset.meter;if(m!=null){S.meter[m]=+e.target.value;$('mo'+m).textContent=e.target.value;sync('meter')}});
+let timerH=null;
 $('stops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.go)show(b.dataset.go);
   if(b.dataset.foto!=null){FSTOP=+b.dataset.foto;$('fIn').click()}
-  if(b.dataset.hier!=null){S.akt=+b.dataset.hier;sync('akt');renderTour();renderBier();updMap();window.scrollTo({top:0,behavior:'smooth'})}});
-function renderPrep(){const tim=ME==='tim';$('timPrep').classList.toggle('hidden',!tim);if(!tim)return;
-  const n=STOPS.filter((_,i)=>TIMREAD[i]).length;$('timBar').style.width=n/STOPS.length*100+'%';
-  $('timStand').textContent=n===STOPS.length?'Alles sitzt. Du bist bereit, Guide.':`${n} von ${STOPS.length} Stopps sitzen.`}
-function renderTour(){renderHero();renderUnang();renderPrep();renderStops()}
-setInterval(()=>{if(Date.now()<START.getTime()+60000)renderHero()},60000);
+  if(b.dataset.timer!=null){const i=+b.dataset.timer;let n=STOPS[i].gim.timer;clearInterval(timerH);$('uhr'+i).textContent=n;
+    timerH=setInterval(()=>{n--;const u=$('uhr'+i);if(u)u.textContent=n>0?n:'Zeit um!';if(n<=0){clearInterval(timerH);toast('Zeit um, Anna! Entscheidung, jetzt!')}},1000)}
+  if(b.dataset.hier!=null){S.akt=+b.dataset.hier;sync('akt');renderTour();updMap();window.scrollTo({top:0,behavior:'smooth'})}});
+function renderTour(){renderHero();renderZ();renderPrep();renderStops()}
 
-const renderBier=()=>{};
-/* ---------- UNANGENEHM ---------- */
-let unCool=0;
-function renderUnang(){$('unN').textContent=S.unang||0;$('unBtn').textContent=ME==='tim'?'Mir war\'s unangenehm':'Das war Tim unangenehm!';
-  const L=Object.values(S.unangLog||{}).sort((a,b)=>b.t-a.t).slice(0,3);
-  $('unLog').textContent=L.length?L.map(x=>`${byId[x.who]?.kurz||'?'} · ${new Date(x.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} · ${STOPS[x.stop]?.n||''}`).join('  |  '):'Noch hält Tim sich tapfer.'}
-$('unBtn').onclick=()=>{if(!ME){$('wer').classList.remove('hidden');return}if(Date.now()-unCool<8000){toast('Langsam, einmal reicht pro Moment');return}unCool=Date.now();
-  const e={who:ME,stop:S.akt,t:Date.now()};S.unang=(S.unang||0)+1;S.unangLog[e.t]=e;save();
-  if(fb){bump('unang',1);fb.child('unangLog').push(e)}renderUnang();
-  const n=S.unang;toast(n%10===0?`${n}x unangenehm! Tim, Runde ist fällig.`:'Vermerkt. Armer Tim.')};
+/* ---------- ZU-LAUT-ZÄHLER ---------- */
+let zCool=0;
+function renderZ(){$('zN').textContent=S.z||0;$('zBtn').textContent=ME==='michelle'?'Okay, das war zu laut':'Das war zu laut!';
+  const L=Object.values(S.zLog||{}).sort((a,b)=>b.t-a.t).slice(0,3);
+  $('zLog').textContent=L.length?L.map(x=>`${byId[x.who]?.kurz||'?'} · ${new Date(x.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} · ${STOPS[x.stop]?.n||''}`).join('  |  '):'Noch ist Michelle erstaunlich leise.'}
+$('zBtn').onclick=()=>{if(!ME){$('wer').classList.remove('hidden');return}if(Date.now()-zCool<8000){toast('Einmal reicht pro Moment');return}zCool=Date.now();
+  const e={who:ME,stop:S.akt,t:Date.now()};S.z=(S.z||0)+1;S.zLog[e.t]=e;save();
+  if(fb){fb.child('z').transaction(x=>(x||0)+1);fb.child('zLog').push(e)}renderZ();
+  toast(S.z%10===0?`${S.z}x zu laut! Michelle gibt eine Runde aus.`:'Vermerkt. Psst, Michelle!')};
 
 /* ---------- FOTOS ---------- */
-let fotoRef=null,FSTOP=0,LB=null;const FOTOS={};
-const fotoCount=i=>Object.values(FOTOS).filter(f=>f.stop===i).length;
+let FSTOP=0,LB=null;const FOTOS={};
 const FSTOPS=STOPS.map((s,i)=>i).filter(i=>STOPS[i].foto);
 $('fSel').innerHTML=FSTOPS.map(i=>`<option value="${i}">${i+1}. ${esc(STOPS[i].n)}</option>`).join('');
 const setFTask=()=>{$('fSel').value=FSTOP;$('fTask').innerHTML=`<b class="cond">Auftrag</b>${esc(STOPS[FSTOP]?.foto||'Freies Foto')}`};
 $('fSel').onchange=e=>{FSTOP=+e.target.value;setFTask()};
-const isAdmin=()=>ME===INSTA_ADMIN;
-function renderInsta(){$('insta').href='https://www.instagram.com/'+encodeURIComponent(INSTA)+'/';$('insta').classList.toggle('hidden',!(INSTA&&isAdmin()));
-  $('fHint').textContent=isAdmin()?'Alex, du bist Insta-Admin: Foto antippen, „Teilen / Instagram“ und auf @'+INSTA+' posten.':'Alex postet die besten auf @'+INSTA+'.';
-  $('lbShare').classList.toggle('hidden',!isAdmin())}
+if(INSTA){$('insta').href='https://www.instagram.com/'+encodeURIComponent(INSTA)+'/';$('insta').textContent='@'+INSTA;$('insta').classList.remove('hidden')}
 function compress(file){return new Promise((ok,err)=>{const img=new Image();img.onload=()=>{const m=1280,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');
   c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);ok(c.toDataURL('image/jpeg',.72))};img.onerror=err;img.src=URL.createObjectURL(file)})}
 $('fIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!ME){$('wer').classList.remove('hidden');return}
@@ -490,31 +482,30 @@ $('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   $('lbImg').src=f.img;$('lbCap').textContent=`${STOPS[f.stop]?.n||''} · ${byId[f.who]?.kurz||'?'} · ${new Date(f.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`;
   $('lbDel').classList.toggle('hidden',!(f.who===ME||chef()));$('lb').classList.remove('hidden')});
 $('lbX').onclick=()=>$('lb').classList.add('hidden');
-const lbFile=async()=>{const blob=await (await fetch(FOTOS[LB].img)).blob();return new File([blob],`truemmertours-${FOTOS[LB].t}.jpg`,{type:'image/jpeg'})};
-const lbSave=()=>{const a=document.createElement('a');a.href=FOTOS[LB].img;a.download=`truemmertours-${FOTOS[LB].t}.jpg`;document.body.appendChild(a);a.click();a.remove()};
+const lbFile=async()=>{const blob=await (await fetch(FOTOS[LB].img)).blob();return new File([blob],`pegelpuppen-${FOTOS[LB].t}.jpg`,{type:'image/jpeg'})};
+const lbSave=()=>{const a=document.createElement('a');a.href=FOTOS[LB].img;a.download=`pegelpuppen-${FOTOS[LB].t}.jpg`;document.body.appendChild(a);a.click();a.remove()};
 $('lbSave').onclick=lbSave;
-$('lbShare').onclick=async()=>{try{const file=await lbFile();if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});else{lbSave();toast('Teilen geht in diesem Browser nicht, Foto wurde gespeichert')}}catch(x){if(x.name!=='AbortError')toast('Teilen hat nicht geklappt')}};
+$('lbShare').onclick=async()=>{try{const file=await lbFile();if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});else{lbSave();toast('Teilen geht hier nicht, Foto wurde gespeichert')}}catch(x){if(x.name!=='AbortError')toast('Teilen hat nicht geklappt')}};
 $('lbDel').onclick=()=>{if(fotoRef&&!LB.startsWith('l'))fotoRef.child(LB).remove();else{delete FOTOS[LB];fotosChanged()}$('lb').classList.add('hidden');toast('Foto gelöscht')};
-setFTask();
 
 /* ---------- SPIELE ---------- */
 let spinning=false;
 $('radBtn').onclick=()=>{if(spinning)return;spinning=true;const ziel=CREW[Math.floor(Math.random()*CREW.length)],auf=AUFGABEN[Math.floor(Math.random()*AUFGABEN.length)];
-  let n=0,steps=22+Math.floor(Math.random()*8);$('radAuf').textContent='…';
+  let n=0;const steps=22+Math.floor(Math.random()*8);$('radAuf').textContent='…';
   const tick=()=>{$('radName').textContent=CREW[n%CREW.length].kurz;n++;
-    if(n<steps)setTimeout(tick,40+n*n*0.6);else{$('radName').textContent=ziel.kurz;$('radAuf').textContent=`${ziel.kurz} ${auf}`;spinning=false;if(ziel.id==='tim'&&!S.bingoOn.includes(S.bingo.indexOf('Glücksrad trifft Tim')))toast('Bingo-Feld: Glücksrad trifft Tim!')}};
+    if(n<steps)setTimeout(tick,40+n*n*0.6);else{$('radName').textContent=ziel.kurz;$('radAuf').textContent=`${ziel.kurz} ${auf}`;spinning=false}};
   tick()};
 function bingoWins(){const on=new Set(S.bingoOn),L=[];for(let r=0;r<4;r++)L.push([0,1,2,3].map(c=>r*4+c));for(let c=0;c<4;c++)L.push([0,1,2,3].map(r=>r*4+c));L.push([0,5,10,15],[3,6,9,12]);
   return L.filter(l=>l.every(i=>on.has(i)))}
 function renderBingo(){const w=new Set(bingoWins().flat());
-  $('bingo').innerHTML=S.bingo.map((t,i)=>`<button class="${S.bingoOn.includes(i)?'an':''} ${w.has(i)?'win':''}" data-i="${i}" aria-pressed="${S.bingoOn.includes(i)}">${esc(t)}</button>`).join('')}
+  $('bingo').innerHTML=S.bingo.slice(0,16).map((t,i)=>`<button class="${S.bingoOn.includes(i)?'an':''} ${w.has(i)?'win':''}" data-i="${i}" aria-pressed="${S.bingoOn.includes(i)}">${esc(t)}</button>`).join('')}
 $('bingo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,before=bingoWins().length;
-  S.bingoOn=S.bingoOn.includes(i)?S.bingoOn.filter(x=>x!==i):[...S.bingoOn,i];sync('bingoOn');renderBingo();if(bingoWins().length>before)toast('BINGO! Der Rest zahlt die Kurzen.',3500)});
+  S.bingoOn=S.bingoOn.includes(i)?S.bingoOn.filter(x=>x!==i):[...S.bingoOn,i];sync('bingoOn');renderBingo();if(bingoWins().length>before)toast('BINGO! Die anderen geben einen aus.',3500)});
 $('bingoReset').onclick=()=>{S.bingo=shuffle(BINGO).slice(0,16);S.bingoOn=[];sync('bingo','bingoOn');renderBingo()};
 
-/* ---------- CREW ---------- */
-function renderCrew(){$('crew').innerHTML=CREW.map(c=>`<article class="${c.id===ME?'ich':''}"><div class="av">${ini(c.name)}</div><div><h3>${esc(c.name)}</h3><div class="rolle">${esc(c.rolle)}</div><div class="muted">${esc(c.info)}</div><div class="links" style="margin-top:8px">${c.id===ME?'<span class="tag" style="background:var(--rot);color:#fff">Das bist du</span>':`<button class="btn2" data-me="${c.id}">Das bin ich</button>`}</div></div></article>`).join('')}
-$('crew').addEventListener('click',e=>{const b=e.target.closest('button[data-me]');if(!b)return;ME=b.dataset.me;DB.setMe(ME);renderAll();window.scrollTo(0,0);toast(`Du bist jetzt ${byId[ME].kurz}`)});
+/* ---------- PUPPEN ---------- */
+function renderCrew(){$('crew').innerHTML=CREW.map(c=>`<article class="${c.id===ME?'ich':''}"><div class="av">${ini(c.kurz)}</div><div><h3>${esc(c.name)}${c.kurz!==c.name?` <span class="muted">„${esc(c.kurz)}“</span>`:''}</h3><div class="rolle">${esc(c.rolle)}</div><div class="muted">${esc(c.info)}</div><div class="links" style="margin-top:8px">${c.id===ME?'<span class="tag" style="background:var(--pink);color:#fff">Das bist du</span>':`<button class="btn2" data-me="${c.id}">Das bin ich</button>`}</div></div></article>`).join('')}
+$('crew').addEventListener('click',e=>{const b=e.target.closest('button[data-me]');if(!b)return;setMe(b.dataset.me);window.scrollTo(0,0);toast(`Du bist jetzt ${byId[ME].kurz}`)});
 $('introAgain').onclick=showIntro;
 $('reset').onclick=()=>$('resetOk').classList.remove('hidden');
 $('resetNein').onclick=()=>$('resetOk').classList.add('hidden');
@@ -522,37 +513,38 @@ $('resetJa').onclick=()=>{S=fresh();save();if(fb)fb.set(shared());$('resetOk').c
 
 /* ---------- KARTE ---------- */
 let map,markers=[],meMark;
-const enc=encodeURIComponent,Q=STOPS.map(s=>s.q);
-$('routeAll').href=`https://www.google.com/maps/dir/?api=1&origin=${enc(Q[0])}&destination=${enc(Q[Q.length-1])}&waypoints=${enc(Q.slice(1,-1).join('|'))}&travelmode=walking`;
-const routeSrc=()=>GMAPS_KEY?`https://www.google.com/maps/embed/v1/directions?key=${GMAPS_KEY}&origin=${enc(Q[0])}&destination=${enc(Q[Q.length-1])}&waypoints=${enc(Q.slice(1,-1).join('|'))}&mode=walking`
-  :`https://maps.google.com/maps?saddr=${enc(Q[0])}&daddr=${Q.slice(1).map(enc).join('+to:')}&dirflg=w&output=embed`;
+const enc=encodeURIComponent,TI=STOPS.findIndex(s=>s.taxi),ALT=STOPS.slice(0,TI).map(s=>s.q);
+$('routeAll').href=`https://www.google.com/maps/dir/?api=1&origin=${enc(ALT[0])}&destination=${enc(ALT[ALT.length-1])}&waypoints=${enc(ALT.slice(1,-1).join('|'))}&travelmode=walking`;
+$('taxiLink').href=`https://www.google.com/maps/dir/?api=1&origin=${enc(STOPS[TI-1].q)}&destination=${enc(STOPS[TI].q)}&travelmode=driving`;
+const routeSrc=()=>GMAPS_KEY?`https://www.google.com/maps/embed/v1/directions?key=${GMAPS_KEY}&origin=${enc(ALT[0])}&destination=${enc(ALT[ALT.length-1])}&waypoints=${enc(ALT.slice(1,-1).join('|'))}&mode=walking`
+  :`https://maps.google.com/maps?saddr=${enc(ALT[0])}&daddr=${ALT.slice(1).map(enc).join('+to:')}&dirflg=w&output=embed`;
 $('gSel').innerHTML=STOPS.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.n)}</option>`).join('');
 const setG=i=>{const s=STOPS[i];$('gSel').value=i;
   $('gFrame').src=GMAPS_KEY?`https://www.google.com/maps/embed/v1/place?key=${GMAPS_KEY}&q=${enc(s.q)}&zoom=17`:`https://maps.google.com/maps?q=${enc(s.q)}&z=17&output=embed`;
-  $('gNav').href=`https://www.google.com/maps/dir/?api=1&destination=${enc(s.q)}&travelmode=walking`};
+  $('gNav').href=`https://www.google.com/maps/dir/?api=1&destination=${enc(s.q)}&travelmode=${s.taxi?'driving':'walking'}`};
 $('gSel').onchange=e=>setG(+e.target.value);
-function initMap(){if(map||!window.L)return;map=L.map('map',{scrollWheelZoom:false}).setView([53.5495,9.961],15);
+function initMap(){if(map||!window.L)return;map=L.map('map',{scrollWheelZoom:false}).setView([37.088,-8.24],14);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-  L.polyline(STOPS.map(s=>s.ll),{color:'#004d9d',weight:5,dashArray:'8 8'}).addTo(map);
+  L.polyline(STOPS.slice(0,TI).map(s=>s.ll),{color:'#e8097f',weight:5}).addTo(map);
+  L.polyline(STOPS.slice(TI-1).map(s=>s.ll),{color:'#141414',weight:4,dashArray:'8 8'}).addTo(map);
   markers=STOPS.map((s,i)=>L.marker(s.ll,{icon:L.divIcon({className:'',html:`<div class="pin">${i+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map).bindPopup(`<b>${i+1}. ${esc(s.n)}</b><br>${esc(s.t)} · ${esc(s.gim.t)}`).on('click',()=>setG(i)));
   map.fitBounds(L.latLngBounds(STOPS.map(s=>s.ll)),{padding:[30,30]});updMap()}
 function updMap(){if(!map)return;markers.forEach((m,i)=>{const el=m.getElement()?.querySelector('.pin');if(el)el.className='pin'+(i===S.akt?' akt':S.done[i]?' done':'')})}
 $('locBtn').onclick=()=>{if(!navigator.geolocation){toast('Standort nicht verfügbar');return}
   navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];if(!map)initMap();
-    if(meMark)meMark.setLatLng(ll);else meMark=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:'#d23c3c',fillOpacity:1}).addTo(map).bindPopup('Hier bist du');map.setView(ll,16)},
+    if(meMark)meMark.setLatLng(ll);else meMark=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:'#141414',fillOpacity:1}).addTo(map).bindPopup('Hier bist du');map.setView(ll,16)},
     ()=>toast('Standort erlauben, dann klappt\'s'),{enableHighAccuracy:true,timeout:10000})};
 
 /* ---------- TABS ---------- */
 function show(t){document.querySelectorAll('main').forEach(m=>m.classList.toggle('hidden',m.id!=='tab-'+t));
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
   if(t==='karte'){initMap();setTimeout(()=>map&&map.invalidateSize(),60);if(!$('gFrame').src){setG(S.akt);$('gRoute').src=routeSrc()}}
-  if(t==='crew')renderCrew();if(t==='fotos'){setFTask();renderInsta();renderGal()}window.scrollTo(0,0)}
+  if(t==='crew')renderCrew();if(t==='fotos'){setFTask();renderGal()}window.scrollTo(0,0)}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
 
-function renderAll(){greet();renderInsta();$('resetCard').classList.toggle('hidden',!chef());renderTour();renderBier();renderBingo();renderCrew()}
-if(!ME||!byId[ME])$('wer').classList.remove('hidden');else if(!introSeen())showIntro();
-renderAll();
-initFirebase();
+function renderAll(){greet();$('resetCard').classList.toggle('hidden',!chef());renderTour();renderBingo();renderCrew()}
+if(!ME)$('wer').classList.remove('hidden');else if(!introSeen())showIntro();
+setFTask();renderAll();initFirebase();
 }
 </script>
 </body>
