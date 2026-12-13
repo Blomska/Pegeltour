@@ -78,9 +78,9 @@ nav button[aria-selected=true]{color:#fff;background:var(--pink)}
     <div class="card">
       <h3>Der Plan</h3>
       <ul>
-        <li><b id="introDatum">Mai 2027</b>, nachmittags bis Open End in Albufeira an der Algarve.</li>
-        <li>Vom Hotel an der Strip fahren wir mit dem Taxi in die Altstadt. Start ist um <b>15 Uhr</b> am Aussichtspunkt <b>Pau da Bandeira</b>. Von da geht's runter zum Strand, durch den Tunnel und durch die Altstadt.</li>
-        <li>Abendessen gibt's im <b>A Ruína</b> am Fischerstrand, zum Sonnenuntergang sind wir auf der <b>Bar Street</b>. Danach geht's mit dem Taxi zurück auf die <b>Strip</b>, also quasi nach Hause.</li>
+        <li><b id="introDatum">Samstag, 8. Mai 2027</b>, am Himmelfahrt-Wochenende, nachmittags bis Open End in Albufeira.</li>
+        <li>Von unserer Villa (Rua Jornal Notícias de Albufeira 19) fahren wir mit dem Taxi in die Altstadt, ca. 14:40 los. Start ist um <b>15 Uhr</b> am Aussichtspunkt <b>Pau da Bandeira</b>. Von da geht's runter zum Strand, durch den Tunnel und durch die Altstadt.</li>
+        <li>Abendessen gibt's im <b>A Ruína</b> am Fischerstrand, zum Sonnenuntergang sind wir auf der <b>Bar Street</b>. Danach geht's mit dem Taxi auf die <b>Strip</b>, nah an unserer Villa.</li>
         <li><b>Jojo und Anna</b> führen die Tour und haben diese App gebaut. <b>Chrissy</b> muss heute also die Kontrolle abgeben. Wir glauben an dich, Chrissy.</li>
       </ul>
     </div>
@@ -98,7 +98,7 @@ nav button[aria-selected=true]{color:#fff;background:var(--pink)}
     <div class="card">
       <h3>Vier Regeln</h3>
       <ul>
-        <li>Wer verloren geht: <b>Sammelpunkt Altstadtplatz</b> (Largo Engenheiro Duarte Pacheco), auf der Strip vor dem Hotel.</li>
+        <li>Wer verloren geht: <b>Sammelpunkt Altstadtplatz</b> (Largo Engenheiro Duarte Pacheco), auf der Strip vor Matt's Bar. Im Notfall: Villa, Rua Jornal Notícias de Albufeira 19.</li>
         <li>Nie allein unterwegs, immer mindestens zu zweit. Getränke nicht unbeaufsichtigt stehen lassen.</li>
         <li>Sonnencreme und zwischendurch Wasser. Franzi wird nachfragen.</li>
         <li>Portugal ist <b>eine Stunde hinter Deutschland</b>. Alle Zeiten in der App sind Ortszeit.</li>
@@ -161,15 +161,13 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:800;color:var(--pink)
       <li><b>Führen:</b> von Stopp zu Stopp und an jedem Stopp den Text vorlesen. Er steht bei euch aufgeklappt, teilt ihn euch auf.</li>
       <li><b>Spielleitung:</b> Gimmick ansagen und abhaken. Glücksrad-Urteile sind endgültig.</li>
       <li><b>Weiterschalten:</b> Mit „Abgehakt, weiter“ springt die Tour bei allen weiter. Das könnt nur ihr zwei.</li>
-      <li><b>Durchzählen:</b> vor dem Start, vor dem Taxi und vor dem Heimweg: 10 Puppen.</li>
+      <li><b>Durchzählen:</b> vor dem Start, vor dem Taxi und vor dem Heimweg: 9 Puppen.</li>
     </ul>
     <h3 class="cond" style="font-size:21px;color:var(--pink);margin-top:12px">Was Kai noch von euch braucht</h3>
     <ul style="margin:6px 0 0;padding-left:18px">
-      <li>Infos zu <b>Chrissi mit i</b>, zu ihr steht noch nichts drin.</li>
-      <li>An welchem Tag am Himmelfahrt-Wochenende ist die Tour? Gerade zählt der Countdown bis Donnerstag.</li>
-      <li>Name vom Hotel, dann fahren wir von da mit dem Taxi zum Start.</li>
-      <li>Der genaue Instagram-Name von KC Pegelpuppen, so wie er hinter dem @ steht.</li>
-      <li>Alles, was lustig ist: Insider, Sprüche, peinliche Geschichten, Gimmick-Ideen.</li>
+      <li>Alles, was lustig ist: Insider, Sprüche, peinliche Geschichten, Gimmick-Ideen zu jeder Puppe.</li>
+      <li>Passt die Route so? Stopps raus oder rein, andere Bars, andere Zeiten?</li>
+      <li>Ob das A Ruína zum Abendessen passt, es ist eher etwas teurer. Wenn ja: für 9 reservieren.</li>
     </ul>
     <div class="prog" style="background:var(--rosa);margin:12px 0 6px"><i id="prepBar" style="background:var(--pink)"></i></div>
     <div class="muted" id="prepStand"></div>
@@ -191,7 +189,7 @@ select{font:inherit;font-weight:800;min-height:44px;border-radius:14px;border:2p
   <div class="card">
     <h3 style="font-size:24px">Altstadt zu Fuß</h3>
     <iframe class="gmaps" id="gRoute" style="height:360px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps Route"></iframe>
-    <div class="links"><a id="routeAll" target="_blank" rel="noopener">Altstadt-Route in Google Maps</a><a id="taxiLink" target="_blank" rel="noopener">Taxi-Strecke zur Strip</a></div>
+    <div class="links"><a id="villaStart" target="_blank" rel="noopener">Villa → Start (Taxi)</a><a id="routeAll" target="_blank" rel="noopener">Altstadt-Route in Google Maps</a><a id="taxiLink" target="_blank" rel="noopener">Taxi-Strecke zur Strip</a><a id="villaHeim" target="_blank" rel="noopener">Heimweg zur Villa</a></div>
   </div>
   <div class="card" style="padding:10px"><div id="map"></div>
     <div class="links" style="padding:0 4px"><button class="btn2" id="locBtn">Wo bin ich?</button></div>
@@ -301,16 +299,17 @@ const FIREBASE_CONFIG={
 };
 const GMAPS_KEY='';                 // optional: Google Maps Embed API Key
 const ROOM='pegelpuppen-albufeira-2027';
-const START=new Date('2027-05-06T15:00:00+01:00'); // Christi Himmelfahrt, 15 Uhr Ortszeit (Annahme: Tour am Donnerstag)
-const DATUM_TEXT='Himmelfahrt-Wochenende, 6.–9. Mai 2027';
-const INSTA='';                     // Instagram-Name ohne @ (KC Pegelpuppen, genauer Name folgt)
+const START=new Date('2027-05-08T15:00:00+01:00'); // Samstag, 15 Uhr Ortszeit
+const DATUM_TEXT='Samstag, 8. Mai 2027';
+const INSTA='kc__pegelpuppen';      // Instagram-Name ohne @
+const VILLA='Rua Jornal Notícias de Albufeira 19, 8200-291 Albufeira'; // Airbnb-Villa
 const INSTA_ADMIN='chrissy';        // postet auf Instagram
 const GUIDES=['jojo','anna'];       // führen die Tour
 const CHEF=['jojo','anna'];         // dürfen weiterschalten und zurücksetzen
 /* ========================= */
 
 const CREW=[
- {id:'chrissy',name:'Chrissy',kurz:'Chrissy',rolle:'Planungstalent · Insta-Chefin',info:'Sehr schlau, totales Planungstalent und arbeitet bei REMONDIS. Läuft immer vorweg, kann ganz schlecht die Kontrolle abgeben und ist auf jeder Party die Letzte. Postet für KC Pegelpuppen auf Instagram. Heute muss sie die Führung abgeben.'},
+ {id:'chrissy',name:'Chrissy',kurz:'Chrissy',rolle:'Planungstalent · Insta-Chefin',info:'Sehr schlau, total motiviert, ein echtes Planungstalent und arbeitet bei REMONDIS. Ihren Plan setzt sie gern sehr konsequent durch, läuft immer vorweg, kann ganz schlecht die Kontrolle abgeben und ist auf jeder Party die Letzte. Postet für KC Pegelpuppen auf Instagram. Heute muss sie die Führung abgeben.'},
  {id:'michelle',name:'Michelle',kurz:'Michelle',rolle:'Vorstand · Megafon',info:'Chefin der Pegelpuppen mit sehr lautem Organ. Redet immer etwas zu laut, manchmal so, dass es unangenehm wird. Lustig ist es trotzdem immer.'},
  {id:'carina',name:'Carina',kurz:'Knarre',rolle:'„Knarre“ · Pokerface',info:'Sieht immer aus, als wäre ihr langweilig und als hätte sie keinen Spaß. In Wahrheit hat sie immer eine gute Zeit, alle schätzen sie nur falsch ein.'},
  {id:'anna',name:'Anna',kurz:'Anna',rolle:'Tourguide · Entscheidungsprofi (nicht)',info:'Führt die Tour zusammen mit Jojo und hat diese App mit erstellt. Kann sich ganz schlecht entscheiden. Lieblingsfarbe Flieder, trinkt gern Aperol und Wein und ist großer Schalke-Fan.'},
@@ -318,16 +317,15 @@ const CREW=[
  {id:'franzi',name:'Franzi',kurz:'Franzi',rolle:'Aufsichtspflicht',info:'Pädagogin durch und durch, kümmert sich um alle und ist einfach total nett und lieb.'},
  {id:'juli',name:'Juli',kurz:'Juli',rolle:'Die Erwachsene vom Dienst',info:'Hat ein Kind und einen Hund und baut mit Markus ein Haus. Sehr erwachsen und trotzdem cool. Heute hat der Mama-Modus Pause.'},
  {id:'jojo',name:'Jojo',kurz:'Jojo',rolle:'Tourguide · Partymaus · Firebeast',info:'Führt die Tour zusammen mit Anna und hat diese App mit erstellt. Richtige Partymaus und das Firebeast der Truppe. Wenn die Stimmung kippt, zündet Jojo nach.'},
- {id:'protti',name:'Protti',kurz:'Protti',rolle:'Hausfrau des Jahres · Volleyballerin',info:'Gute Hausfrau und Volleyballerin. Kümmert sich sonst immer um ihren betrunkenen Freund Fabian. Heute hat sie frei.'},
- {id:'chrissi',name:'Chrissi',kurz:'Chrissi',rolle:'Pegelpuppe',info:'Infos folgen.'}
+ {id:'protti',name:'Protti',kurz:'Protti',rolle:'Hausfrau des Jahres · Volleyballerin',info:'Gute Hausfrau und Volleyballerin. Kümmert sich sonst immer um ihren betrunkenen Freund Fabian. Heute hat sie frei.'}
 ];
 const byId=Object.fromEntries(CREW.map(c=>[c.id,c]));
-const GREET={chrissy:'Heute führen Jojo und Anna. Du schaffst das. Vielleicht.',michelle:'Psst, ein bisschen leiser bitte.',carina:'Wir wissen, dass du Spaß hast, Knarre.',anna:'Tourguide-Modus an. Aperol oder Wein? Du hast 10 Sekunden.',lulu:'Pferd versorgt?',franzi:'Heute passt du nur auf dich auf. Versuch es wenigstens.',juli:'Mama-Modus aus.',jojo:'Tourguide-Modus an, Firebeast. Bereit?',protti:'Fabian ist heute nicht dein Problem.',chrissi:'Bereit für Albufeira?'};
+const GREET={chrissy:'Heute führen Jojo und Anna. Du schaffst das. Vielleicht.',michelle:'Psst, ein bisschen leiser bitte.',carina:'Wir wissen, dass du Spaß hast, Knarre.',anna:'Tourguide-Modus an. Aperol oder Wein? Du hast 10 Sekunden.',lulu:'Pferd versorgt?',franzi:'Heute passt du nur auf dich auf. Versuch es wenigstens.',juli:'Mama-Modus aus.',jojo:'Tourguide-Modus an, Firebeast. Bereit?',protti:'Fabian ist heute nicht dein Problem.'};
 
 const STOPS=[
  {t:'15:00',n:'Miradouro do Pau da Bandeira',q:'Miradouro do Pau da Bandeira, Albufeira',ll:[37.0871,-8.2476],k:'Treffpunkt mit Blick über Altstadt und Strand.',
   g:'Einer der meistfotografierten Aussichtspunkte der Algarve. Von hier seht ihr die ganze Altstadt und den Fischerstrand. Der Name Albufeira kommt aus dem Arabischen und bedeutet so viel wie Burg am Meer.',
-  gim:{t:'Chrissy gibt ab',x:'Jojo und Anna zählen durch: 10 Puppen? Dann übergibt Chrissy, die bekanntlich ganz schlecht die Kontrolle abgeben kann, feierlich die Führung an die beiden. Bis zum nächsten Stopp darf sie nicht vorweglaufen. Jedes Mal, wenn sie es doch tut, gibt es ein Bingo-Feld.'},
+  gim:{t:'Chrissy gibt ab',x:'Jojo und Anna zählen durch: 9 Puppen? Dann übergibt Chrissy, die bekanntlich ganz schlecht die Kontrolle abgeben kann, feierlich die Führung an die beiden. Bis zum nächsten Stopp darf sie nicht vorweglaufen. Jedes Mal, wenn sie es doch tut, gibt es ein Bingo-Feld.'},
   foto:'Gruppenfoto mit der Altstadt im Rücken.'},
  {t:'15:30',n:'Praia dos Pescadores',q:'Praia dos Pescadores, Albufeira',ll:[37.0866,-8.2490],k:'Der Fischerstrand, per Rolltreppe erreichbar.',
   g:'Der Fischerstrand ist der Hauptstrand der Altstadt. Früher lagen hier die Boote der Fischer, heute erinnert eine Statue der Fischerfamilie daran.',
@@ -340,34 +338,34 @@ const STOPS=[
  {t:'17:30',n:'Igreja Matriz',q:'Igreja Matriz de Albufeira',ll:[37.0891,-8.2531],k:'Die Hauptkirche der Altstadt.',
   g:'Die Burg und große Teile der Stadt wurden 1755 durch das Erdbeben und die Flutwelle zerstört. Die klassizistische Hauptkirche wurde Ende des 18. Jahrhunderts an der Stelle der alten Kirche und eines Burgtors neu gebaut. Ihr Glockenturm ist ein Wahrzeichen der Altstadt.',
   gim:{t:'Kurze Andacht für die Leber',x:'Franzi verkündet als Pädagogin die Benimmregeln für den Abend. Alle sprechen sie einmal laut nach, Michelle natürlich am lautesten.'},
-  foto:'Kirchturm-Selfie mit allen zehn.'},
+  foto:'Kirchturm-Selfie mit allen neun.'},
  {t:'18:00',n:'Altstadtplatz',q:'Largo Engenheiro Duarte Pacheco, Albufeira',ll:[37.0882,-8.2504],k:'Der Hauptplatz der Altstadt, erster Drink.',
   g:'Der Largo Engenheiro Duarte Pacheco ist der klassische Treffpunkt der Altstadt. Hier sitzt man draußen und schaut Leuten zu. Sir Harry\'s Bar gibt es hier schon seit den Sechzigern.',
   gim:{t:'Anna entscheidet',x:'Anna wählt das erste Getränk für alle, Aperol oder Wein, und hat dafür genau 10 Sekunden. Kann sie sich nicht entscheiden, entscheidet Carina, und die guckt dabei natürlich gelangweilt.',timer:10},
   foto:'Prost mit dem Getränk, das Anna ausgesucht hat.'},
  {t:'19:00',n:'Abendessen: A Ruína',q:'Restaurante A Ruína, Albufeira',ll:[37.0870,-8.2507],k:'Fischrestaurant direkt am Fischerstrand. Unbedingt vorher reservieren!',
   g:'Das A Ruína gibt es seit 1972. Es ist in die Mauern des alten Turms gebaut, der früher das Stadttor Sant\'Ana bewachte, ein Raum war sogar mal eine Zisterne. Den Fisch sucht man sich frisch an der Theke aus. Klassiker der Algarve sind gegrillter Fisch und Cataplana, ein Eintopf aus der Kupferpfanne.',
-  gim:{t:'Mama-Modus aus',x:'Juli ist heute die Erwachsene und verhandelt den Tisch für zehn, danach ist ihr Mama-Modus offiziell aus. Lulu prüft, ob irgendwas Maggi braucht.'},
-  foto:'Die lange Tafel, alle zehn drauf.'},
+  gim:{t:'Mama-Modus aus',x:'Juli ist heute die Erwachsene und verhandelt den Tisch für neun, danach ist ihr Mama-Modus offiziell aus. Lulu prüft, ob irgendwas Maggi braucht.'},
+  foto:'Die lange Tafel, alle neun drauf.'},
  {t:'20:30',n:'Rua Cândido dos Reis',q:'Rua Cândido dos Reis, Albufeira',ll:[37.0885,-8.2493],k:'Die „Bar Street“ der Altstadt zum Sonnenuntergang.',
   g:'Die Straße heißt bei allen nur Bar Street. Benannt ist sie nach Admiral Cândido dos Reis, einer Schlüsselfigur der Revolution von 1910, die in Portugal die Monarchie stürzte. Heute ist sie eine der lebhaftesten Straßen der Altstadt.',
   gim:{t:'Dezibel-o-Meter',x:'Michelle bestellt die nächste Runde für alle, und zwar quer durch die Bar. Die Truppe bewertet, wie laut das war.',meter:'Lautstärke'},
-  foto:'Cocktail mit Wunderkerze oder alle zehn vor einer Neon-Bar.'},
+  foto:'Cocktail mit Wunderkerze oder alle neun vor einer Neon-Bar.'},
  {t:'22:00',n:'Taxi zur Strip',q:'Avenida Sá Carneiro, Albufeira',ll:[37.0897,-8.2290],k:'Etwa 30 Minuten zu Fuß, mit dem Taxi schnell.',taxi:true,
-  g:'Die Strip liegt im Ortsteil Montechoro, gut eine halbe Stunde zu Fuß von der Altstadt. Für zehn Leute braucht ihr zwei bis drei Taxis.',
+  g:'Die Strip liegt im Ortsteil Montechoro, gut eine halbe Stunde zu Fuß von der Altstadt. Für neun Leute braucht ihr zwei bis drei Taxis.',
   gim:{t:'Taxi-Lotterie',x:'Das Glücksrad verteilt die Taxis. In jedem Taxi wird eine Frage geklärt, zum Beispiel: Wie sahen Lulus Playboy-Felgen genau aus?',rad:true},
   foto:'Taxi-Selfie.'},
  {t:'22:30',n:'The Strip',q:'Avenida Sá Carneiro, Albufeira',ll:[37.0905,-8.2262],k:'Die Partymeile von Albufeira.',
   g:'Offiziell heißt sie Avenida Sá Carneiro, alle sagen nur The Strip. Auf rund 800 Metern reihen sich Neon-Bars, Pubs, Karaoke und Clubs, und das bis in die frühen Morgenstunden.',
   gim:{t:'Knarre-o-Meter',x:'Wie gelangweilt guckt Carina gerade? Alle bewerten ihren Gesichtsausdruck, danach sagt sie selbst, wie viel Spaß sie wirklich hat. Es wird wie immer nicht zusammenpassen.',meter:'Langeweile-Blick'},
-  foto:'Alle zehn unter Neonlicht.'},
+  foto:'Alle neun unter Neonlicht.'},
  {t:'23:30',n:'Karaoke: Albertus Bar',q:'Albertus Bar, Albufeira',ll:[37.0908,-8.2248],k:'Karaoke-Bar auf der Strip, offen bis spät.',
   g:'Im Albertus ist an den meisten Abenden Karaoke, dazu Sport auf großen Leinwänden. Hier gilt nur eine Regel: Was die Pegelpuppen singen, bleibt auf der Strip.',
   gim:{t:'Firebeast-Auftritt',x:'Jojo eröffnet als Firebeast. Danach bestimmt das Glücksrad ein Duett, Anna darf sich das Lied aber nicht selbst aussuchen, sonst stehen wir morgen noch da.',rad:true},
   foto:'Karaoke-Beweisfoto.'},
- {t:'Open End',n:"Matt's Bar",q:"Matt's Bar, Albufeira",ll:[37.0912,-8.2236],k:'Party mit DJ und Rodeo-Bullen. Danach ist das Hotel um die Ecke.',
-  g:'Matt\'s Bar ist eine der bekanntesten Partybars auf der Strip, mit DJs und einem mechanischen Rodeo-Bullen vor der Tür. Ab hier gilt: zusammen rein, zusammen raus, das Hotel ist zum Glück gleich da.',
-  gim:{t:'Rodeo & letzte Puppe',x:'Lulu reitet als Einzige mit eigenem Pferd zuerst auf dem Bullen, danach Jojo. Und dann die Wette: Wer geht als Letzte? Spoiler: Chrissy. Protti sorgt dafür, dass niemand zurückgelassen wird, Franzi zählt am Ende durch: 10 von 10.'},
+ {t:'Open End',n:"Matt's Bar",q:"Matt's Bar, Albufeira",ll:[37.0912,-8.2236],k:'Party mit DJ und Rodeo-Bullen. Danach gemeinsam zurück zur Villa.',
+  g:'Matt\'s Bar ist eine der bekanntesten Partybars auf der Strip, mit DJs und einem mechanischen Rodeo-Bullen vor der Tür. Ab hier gilt: zusammen rein, zusammen raus, danach geht es gemeinsam zurück zur Villa.',
+  gim:{t:'Rodeo & letzte Puppe',x:'Lulu reitet als Einzige mit eigenem Pferd zuerst auf dem Bullen, danach Jojo. Und dann die Wette: Wer geht als Letzte? Spoiler: Chrissy. Protti sorgt dafür, dass niemand zurückgelassen wird, Franzi zählt am Ende durch: 9 von 9.'},
   foto:'Lulu auf dem Bullen, danach das letzte Gruppenfoto.'}
 ];
 
@@ -478,7 +476,7 @@ const setFTask=()=>{$('fSel').value=FSTOP;$('fTask').innerHTML=`<b class="cond">
 $('fSel').onchange=e=>{FSTOP=+e.target.value;setFTask()};
 const isAdmin=()=>ME===INSTA_ADMIN;
 function renderInsta(){if(INSTA){$('insta').href='https://www.instagram.com/'+encodeURIComponent(INSTA)+'/';$('insta').textContent='@'+INSTA}$('insta').classList.toggle('hidden',!(INSTA&&isAdmin()));
-  $('fHint').textContent=isAdmin()?'Chrissy, du bist Insta-Chefin: Foto antippen, „Teilen“ und auf KC Pegelpuppen posten.':'Chrissy postet die besten auf Instagram.';$('lbShare').classList.toggle('hidden',!isAdmin())}
+  $('fHint').textContent=isAdmin()?'Chrissy, du bist Insta-Chefin: Foto antippen, „Teilen“ und auf @'+INSTA+' posten.':'Chrissy postet die besten auf @'+INSTA+'.';$('lbShare').classList.toggle('hidden',!isAdmin())}
 function compress(file){return new Promise((ok,err)=>{const img=new Image();img.onload=()=>{const m=1280,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');
   c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);ok(c.toDataURL('image/jpeg',.72))};img.onerror=err;img.src=URL.createObjectURL(file)})}
 $('fIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!ME){$('wer').classList.remove('hidden');return}
@@ -526,6 +524,8 @@ $('resetJa').onclick=()=>{S=fresh();save();if(fb)fb.set(shared());$('resetOk').c
 let map,markers=[],meMark;
 const enc=encodeURIComponent,TI=STOPS.findIndex(s=>s.taxi),ALT=STOPS.slice(0,TI).map(s=>s.q);
 $('routeAll').href=`https://www.google.com/maps/dir/?api=1&origin=${enc(ALT[0])}&destination=${enc(ALT[ALT.length-1])}&waypoints=${enc(ALT.slice(1,-1).join('|'))}&travelmode=walking`;
+$('villaStart').href=`https://www.google.com/maps/dir/?api=1&origin=${enc(VILLA)}&destination=${enc(STOPS[0].q)}&travelmode=driving`;
+$('villaHeim').href=`https://www.google.com/maps/dir/?api=1&destination=${enc(VILLA)}&travelmode=walking`;
 $('taxiLink').href=`https://www.google.com/maps/dir/?api=1&origin=${enc(STOPS[TI-1].q)}&destination=${enc(STOPS[TI].q)}&travelmode=driving`;
 const routeSrc=()=>GMAPS_KEY?`https://www.google.com/maps/embed/v1/directions?key=${GMAPS_KEY}&origin=${enc(ALT[0])}&destination=${enc(ALT[ALT.length-1])}&waypoints=${enc(ALT.slice(1,-1).join('|'))}&mode=walking`
   :`https://maps.google.com/maps?saddr=${enc(ALT[0])}&daddr=${ALT.slice(1).map(enc).join('+to:')}&dirflg=w&output=embed`;
