@@ -78,7 +78,8 @@ nav button[aria-selected=true]{color:#fff;background:var(--pink)}
     <div class="card">
       <h3>Der Plan</h3>
       <ul>
-        <li><b id="introDatum">Samstag, 8. Mai 2027</b>, am Himmelfahrt-Wochenende, nachmittags bis Open End in Albufeira.</li>
+        <li><b id="introDatum">Samstag, 8. Mai 2027</b>, am Himmelfahrt-Wochenende, nachmittags bis Open End in Albufeira. Statt bei Ettmann in Lüdinghausen kegeln wir diesmal an der Algarve.</li>
+        <li>Maskottchen <b>Estefania</b> ist natürlich dabei. Chrissy ist ihre Mama und passt auf.</li>
         <li>Von unserer Villa (Rua Jornal Notícias de Albufeira 19) fahren wir mit dem Taxi in die Altstadt, ca. 14:40 los. Start ist um <b>15 Uhr</b> am Aussichtspunkt <b>Pau da Bandeira</b>. Von da geht's runter zum Strand, durch den Tunnel und durch die Altstadt.</li>
         <li>Abendessen gibt's im <b>A Ruína</b> am Fischerstrand, zum Sonnenuntergang sind wir auf der <b>Bar Street</b>. Danach geht's mit dem Taxi auf die <b>Strip</b>, nah an unserer Villa.</li>
         <li><b>Jojo und Anna</b> führen die Tour und haben diese App gebaut. <b>Chrissy</b> muss heute also die Kontrolle abgeben. Wir glauben an dich, Chrissy.</li>
@@ -268,6 +269,11 @@ select{font:inherit;font-weight:800;min-height:44px;border-radius:14px;border:2p
 <main class="wrap hidden" id="tab-crew">
   <h2 style="font-size:34px;margin-top:16px">Die Pegel<span style="color:var(--pink)">puppen</span></h2>
   <p class="muted" style="margin:4px 0 0">Falsch angemeldet? Tipp bei deinem Namen auf „Das bin ich“.</p>
+  <div class="card" style="background:var(--schwarz);color:#fff;margin-top:14px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center">
+    <div style="width:56px;height:56px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.4 3.2 5 6.6 5c2 0 3.6 1.1 5.4 3 1.8-1.9 3.4-3 5.4-3 3.4 0 5.6 3.4 4.1 6.8C19.5 16.4 12 21 12 21z"/></svg></div>
+    <div><div class="cond" style="font-size:14px;color:var(--pink2)">Unser Maskottchen</div><h3 style="font-size:24px;color:#fff">Estefania</h3><div style="font-size:14px;color:#ffd1e6">Ist immer dabei. Mama ist Chrissy. Wer sie aus den Augen verliert, hat ein Problem mit Chrissy.</div></div>
+  </div>
+  <p class="muted" style="margin:0">Zuhause kegeln die Pegelpuppen bei Ettmann in Lüdinghausen, heute ist die Algarve dran.</p>
   <div class="crew" id="crew"></div>
   <div class="card"><b>Anleitung</b><p class="muted" style="margin:4px 0 10px">Plan und Bedienung nochmal ansehen.</p><button class="btn2" id="introAgain">Anleitung öffnen</button></div>
   <div class="card" id="resetCard"><b>Daten zurücksetzen</b><p class="muted" style="margin:4px 0 10px">Löscht Häkchen, Zähler, Bingo und Tour-Fortschritt. Für alle.</p><button class="btn2" id="reset" style="border-color:var(--schwarz);color:var(--schwarz)">Alles zurücksetzen</button><div id="resetOk" class="hidden links"><button class="btn" style="background:var(--schwarz)" id="resetJa">Ja, wirklich löschen</button><button class="btn2" id="resetNein">Abbrechen</button></div></div>
@@ -309,7 +315,7 @@ const CHEF=['jojo','anna'];         // dürfen weiterschalten und zurücksetzen
 /* ========================= */
 
 const CREW=[
- {id:'chrissy',name:'Chrissy',kurz:'Chrissy',rolle:'Planungstalent · Insta-Chefin',info:'Sehr schlau, total motiviert, ein echtes Planungstalent und arbeitet bei REMONDIS. Ihren Plan setzt sie gern sehr konsequent durch, läuft immer vorweg, kann ganz schlecht die Kontrolle abgeben und ist auf jeder Party die Letzte. Postet für KC Pegelpuppen auf Instagram. Heute muss sie die Führung abgeben.'},
+ {id:'chrissy',name:'Chrissy',kurz:'Chrissy',rolle:'Planungstalent · Insta-Chefin',info:'Sehr schlau, total motiviert, ein echtes Planungstalent und arbeitet bei REMONDIS. Ihren Plan setzt sie gern sehr konsequent durch, läuft immer vorweg, kann ganz schlecht die Kontrolle abgeben und ist auf jeder Party die Letzte. Mama von Maskottchen Estefania und postet für KC Pegelpuppen auf Instagram. Heute muss sie die Führung abgeben.'},
  {id:'michelle',name:'Michelle',kurz:'Michelle',rolle:'Vorstand · Megafon',info:'Chefin der Pegelpuppen mit sehr lautem Organ. Redet immer etwas zu laut, manchmal so, dass es unangenehm wird. Lustig ist es trotzdem immer.'},
  {id:'carina',name:'Carina',kurz:'Knarre',rolle:'„Knarre“ · Pokerface',info:'Sieht immer aus, als wäre ihr langweilig und als hätte sie keinen Spaß. In Wahrheit hat sie immer eine gute Zeit, alle schätzen sie nur falsch ein.'},
  {id:'anna',name:'Anna',kurz:'Anna',rolle:'Tourguide · Entscheidungsprofi (nicht)',info:'Führt die Tour zusammen mit Jojo und hat diese App mit erstellt. Kann sich ganz schlecht entscheiden. Lieblingsfarbe Flieder, trinkt gern Aperol und Wein und ist großer Schalke-Fan.'},
@@ -329,7 +335,7 @@ const STOPS=[
   foto:'Gruppenfoto mit der Altstadt im Rücken.'},
  {t:'15:30',n:'Praia dos Pescadores',q:'Praia dos Pescadores, Albufeira',ll:[37.0866,-8.2490],k:'Der Fischerstrand, per Rolltreppe erreichbar.',
   g:'Der Fischerstrand ist der Hauptstrand der Altstadt. Früher lagen hier die Boote der Fischer, heute erinnert eine Statue der Fischerfamilie daran.',
-  gim:{t:'Strand-Kegeln',x:'Wir sind ein Kegelclub, also wird gekegelt. Neun leere Flaschen oder Becher in den Sand stellen, jede hat einen Wurf. Protti eröffnet als Volleyballerin mit dem ersten Wurf. Wer die meisten trifft, wird Kegelkönigin von Albufeira.'},
+  gim:{t:'Strand-Kegeln',x:'Wir sind ein Kegelclub, also wird gekegelt, fast wie bei Ettmann, nur mit Sand. Neun leere Flaschen oder Becher in den Sand stellen, jede hat einen Wurf. Protti eröffnet als Volleyballerin mit dem ersten Wurf. Wer die meisten trifft, wird Kegelkönigin von Albufeira.'},
   foto:'Strand-Kegeln in Action, gern mit der Kegelkönigin.'},
  {t:'16:45',n:'Tunnel & Praia do Peneco',q:'Elevador do Peneco, Albufeira',ll:[37.0864,-8.2545],k:'Durch den Felstunnel zum Strand, mit dem Aufzug wieder hoch.',
   g:'Der Tunnel verbindet die Altstadt direkt mit dem Strand Praia do Peneco. Wer nicht laufen will, nimmt den Aufzug Elevador do Peneco, der Strand und Altstadt verbindet.',
