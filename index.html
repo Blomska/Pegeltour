@@ -41,7 +41,7 @@ header .sub{font-size:14px;color:#ffd1e6}
 .band{height:10px;background:var(--pink)}
 
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--schwarz);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:1500;touch-action:manipulation;border-top:4px solid var(--pink)}
-nav button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:none;color:#f3bcd6;border-radius:0;min-height:62px;font-family:Fredoka;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+nav button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:none;color:#f3bcd6;border-radius:0;min-height:62px;font-family:Fredoka,'Arial Rounded MT Bold',sans-serif;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
 nav button svg{width:22px;height:22px}
 nav button[aria-selected=true]{color:#fff;background:var(--pink)}
 
@@ -50,7 +50,7 @@ nav button[aria-selected=true]{color:#fff;background:var(--pink)}
 #wer h2{font-size:40px;margin:6px 0}#wer h2 span{color:var(--pink2)}
 #wer .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 #wer .grid button{background:#fff;color:var(--ink);text-align:left;padding:12px 16px;min-height:72px;display:block;border-radius:18px}
-#wer .grid b{display:block;font-family:Fredoka;font-size:22px;color:var(--pink)}
+#wer .grid b{display:block;font-family:Fredoka,'Arial Rounded MT Bold',sans-serif;font-size:22px;color:var(--pink)}
 #wer .grid span{font-size:13px;color:var(--grau);font-weight:600}
 #intro{background:var(--rosa);z-index:2100}
 #intro h2{font-size:38px;color:var(--schwarz)}
@@ -122,14 +122,22 @@ nav button[aria-selected=true]{color:#fff;background:var(--pink)}
 <!-- TOUR -->
 <style>
 .hero{background:var(--pink);color:#fff;border-radius:24px;padding:18px;margin:14px 0;display:grid;gap:10px}
-.hero .nr{font-family:Fredoka;font-size:15px;color:#ffe3f0}
+.hero .nr{font-family:Fredoka,'Arial Rounded MT Bold',sans-serif;font-size:15px;color:#ffe3f0}
 .hero h2{font-size:38px}
 .hero .row{display:flex;gap:8px;flex-wrap:wrap}
 .prog{height:10px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:#fff;transition:width .4s}
-.stop{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
-.stop .zeit{font-family:Fredoka;font-size:19px;color:var(--pink);white-space:nowrap;padding-top:3px}
-.stop h3{font-size:25px;color:var(--schwarz)}
-.stop.done h3{color:var(--grau)}
+.stop{padding:0;overflow:hidden}
+.kopf{display:grid;grid-template-columns:56px minmax(0,1fr) 28px;gap:12px;align-items:center;width:100%;background:none;border-radius:0;padding:16px 18px;text-align:left;color:inherit;font-weight:400}
+.kopf .chev{width:28px;height:28px;color:var(--pink);transition:transform .25s}
+.stop.zu .chev{transform:rotate(-90deg)}
+.stop .inhalt{padding:0 18px 18px 86px}
+.stop.zu .inhalt{display:none}
+@media(max-width:420px){.stop .inhalt{padding:0 14px 16px 14px}}
+.alle{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 -4px}
+.alle button{min-height:36px;font-size:13px;padding:0 12px}
+.stop .zeit{font-family:Fredoka,'Arial Rounded MT Bold',sans-serif;font-weight:700;font-size:19px;color:var(--pink);white-space:nowrap}
+.stop .ttl{display:block;font:700 23px/1.1 Fredoka,'Arial Rounded MT Bold',sans-serif;color:var(--schwarz)}
+.stop.done .ttl{color:var(--grau)}
 .stop.akt{outline:3px solid var(--pink)}
 .gim{background:var(--rosa);border-left:6px solid var(--pink);border-radius:12px;padding:12px;margin-top:10px}
 .gim b.cond{font-size:19px;color:var(--pink);display:block}
@@ -139,8 +147,8 @@ nav button[aria-selected=true]{color:#fff;background:var(--pink)}
 details{margin-top:10px}summary{cursor:pointer;font-weight:800;color:var(--pink);min-height:36px;display:flex;align-items:center}
 .guide{background:#fff;border:2px dashed #f6c6dc;border-radius:12px;padding:12px;margin-top:6px}
 .meter{display:flex;gap:10px;align-items:center;margin-top:8px}.meter input{flex:1;accent-color:var(--pink);height:32px}
-.meter output{font-family:Fredoka;font-size:28px;color:var(--pink);width:3ch;text-align:right}
-.uhr{font-family:Fredoka;font-size:44px;color:var(--pink);text-align:center;margin-top:6px}
+.meter output{font-family:Fredoka,'Arial Rounded MT Bold',sans-serif;font-size:28px;color:var(--pink);width:3ch;text-align:right}
+.uhr{font-family:Fredoka,'Arial Rounded MT Bold',sans-serif;font-size:44px;color:var(--pink);text-align:center;margin-top:6px}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.links a,.links button{font-size:14px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:800}
 .links a{background:var(--rosa);color:var(--pink)}
 .tag{display:inline-block;background:var(--rosa);color:var(--pink);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin-right:4px}
@@ -174,6 +182,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:800;color:var(--pink)
     <div class="muted" id="prepStand"></div>
     <p class="muted" style="margin:8px 0 0">Wenn ihr vorher etwas ausprobiert, danach unter „Puppen“ auf „Alles zurücksetzen“ drücken.</p>
   </section>
+  <div class="alle"><button class="btn2" id="alleAuf">Alle aufklappen</button><button class="btn2" id="alleZu">Alle zuklappen</button></div>
   <div id="stops"></div>
   <p class="muted">Zeiten sind Ortszeit und nur Richtwerte. Zwischen Bar Street und Strip fahren wir Taxi.</p>
 </main>
@@ -233,20 +242,32 @@ select{font:inherit;font-weight:800;min-height:44px;border-radius:14px;border:2p
 
 <!-- SPIELE -->
 <style>
-.rad{background:var(--schwarz);color:#fff;border-radius:24px;padding:18px;text-align:center;border:4px solid var(--pink)}
-.rad .name{font:700 clamp(40px,12vw,62px)/1 Fredoka,sans-serif;min-height:62px;margin:10px 0 4px;color:var(--pink2)}
+.rad{background:var(--schwarz);color:#fff;border-radius:28px;padding:18px 14px 20px;text-align:center;border:4px solid var(--pink);overflow:hidden}
+.radbox{position:relative;width:min(88vw,380px);aspect-ratio:1;margin:12px auto 6px}
+.radbox svg.scheibe{width:100%;height:100%;display:block;transition:transform 5.2s cubic-bezier(.12,.68,.08,1);will-change:transform;filter:drop-shadow(0 6px 14px rgba(232,9,127,.35))}
+.radbox .zeiger{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:34px;height:44px;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.radbox .nabe{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:5px solid #fff;background:#141414 url(logo.jpg) center 42%/78% auto no-repeat;box-shadow:0 0 0 4px var(--pink),0 4px 14px rgba(0,0,0,.6);z-index:3;padding:0;min-height:0;cursor:pointer}
+.radbox .nabe:active{transform:translate(-50%,-50%) scale(.95)}
+.rad .name{font:700 clamp(34px,10vw,52px)/1.05 Fredoka,sans-serif;min-height:56px;margin:10px 0 4px;color:var(--pink2)}
 .rad .auf{font-size:18px;min-height:30px}
-.rad button{margin-top:12px;min-width:180px;font:700 21px Fredoka,sans-serif}
+.rad .btn{margin-top:12px;min-width:200px;font:700 21px Fredoka,sans-serif;min-height:52px}
+.rad.gewinn .name{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 .bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .bingo button{background:var(--rosa);color:var(--ink);font-weight:700;font-size:13px;line-height:1.2;padding:6px;min-height:84px;border-radius:12px}
 .bingo button.an{background:var(--pink);color:#fff}
 .bingo button.win{background:var(--schwarz);color:#fff}
 </style>
 <main class="wrap hidden" id="tab-spiele">
-  <section class="rad" style="margin:14px 0">
+  <section class="rad" style="margin:14px 0" id="radSek">
     <h2 style="font-size:28px">Puppen-Glücksrad</h2>
+    <div class="radbox">
+      <svg class="zeiger" viewBox="0 0 34 44"><path d="M17 44 2 8a16 16 0 0 1 30 0z" fill="#e8097f" stroke="#fff" stroke-width="3"/><circle cx="17" cy="14" r="5" fill="#fff"/></svg>
+      <svg class="scheibe" id="scheibe" viewBox="-160 -160 320 320" aria-label="Glücksrad"></svg>
+      <button class="nabe" id="nabe" aria-label="Glücksrad drehen"></button>
+    </div>
     <div class="name" id="radName">Wer ist dran?</div>
-    <div class="auf" id="radAuf">Drehen und Schicksal annehmen.</div>
+    <div class="auf" id="radAuf">Aufs Logo tippen oder drehen. Das Rad entscheidet.</div>
     <button class="btn" id="radBtn">Drehen</button>
   </section>
   <div class="card">
@@ -375,7 +396,7 @@ const STOPS=[
   foto:'Lulu auf dem Bullen, danach das letzte Gruppenfoto.'}
 ];
 
-const BINGO=['Michelle ist zu laut','Anna kann sich nicht entscheiden','Chrissi läuft vorweg','Knarre guckt gelangweilt, hat aber Spaß','Jojo eröffnet die Tanzfläche','Franzi kümmert sich um eine Fremde','Juli zeigt Baustellen-Fotos','Protti telefoniert mit Fabian','Lulu zeigt ihr Pferd','Lulu redet über Maggi','Chrissi redet über die Arbeit','Jemand sagt „Obrigada“','Aperol Spritz bestellt','Sonnenbrand-Alarm','Junggesellenabschied gesichtet','Cocktail mit Wunderkerze','Eine verliert ihre Sonnenbrille','Möwe klaut Essen','Handy-Akku unter 10 %','Anna findet ein Schalke-Trikot','Wer hat den Zimmerschlüssel?','Jemand sagt „nur noch einen“'];
+const BINGO=['Michelle ist zu laut','Anna kann sich nicht entscheiden','Chrissi läuft vorweg','Knarre guckt gelangweilt, hat aber Spaß','Jojo eröffnet die Tanzfläche','Franzi kümmert sich um eine Fremde','Juli zeigt Baustellen-Fotos','Protti telefoniert mit Fabian','Lulu zeigt ihr Pferd','Lulu redet über Maggi','Chrissi redet über die Arbeit','Jemand sagt „Obrigada“','Aperol Spritz bestellt','Sonnenbrand-Alarm','Junggesellenabschied gesichtet','Cocktail mit Wunderkerze','Eine verliert ihre Sonnenbrille','Möwe klaut Essen','Handy-Akku unter 10 %','Anna findet ein Schalke-Trikot','Wer hat den Zimmerschlüssel?','Jemand sagt „nur noch einen“','Estefania wird kurz vermisst','Estefania ist auf einem Foto','Jemand sagt „Bei Ettmann wär das anders“','Chrissi ändert den Plan','Juli telefoniert mit Markus','Protti räumt hinter jemandem her','Michelle wird gebeten, leiser zu sein','Franzi verteilt Wasser','Jemand verwechselt Obrigado und Obrigada','Fremde fragen, ob wir ein JGA sind','Kellner bringt die falsche Bestellung','Eine Puppe weint vor Lachen','Jemand singt im Taxi','Jemand zieht die Schuhe aus','Rodeo-Bulle besiegt eine Puppe','Gruppen-Selfie mit Fremden','Jemand kauft einen Hut oder Fächer','Pastel de Nata gegessen'];
 const AUFGABEN=['gibt die nächste Runde aus','singt beim Karaoke ein Lied ihrer Wahl','trifft eine Entscheidung für Anna','gibt Michelle eine Flüsterstunde','macht das nächste Gruppenfoto','bestellt die nächste Runde auf Portugiesisch','holt für alle Wasser','erzählt ihre peinlichste Urlaubsgeschichte','darf bestimmen, wer die Runde zahlt','macht ein Kompliment an jede Puppe','tanzt den nächsten Song mit Jojo','muss Karina zum Lachen bringen'];
 
 /* ---------- DATEN ---------- */
@@ -432,7 +453,7 @@ function renderHero(){const s=STOPS[S.akt],done=Object.keys(S.done).filter(k=>S.
   <div class="prog" aria-label="Fortschritt"><i style="width:${done/STOPS.length*100}%"></i></div>
   ${chef()?'':`<div style="font-size:14px;opacity:.9">Jojo und Anna schalten die Tour weiter.</div>`}
   <div class="row ${chef()?'':'hidden'}"><button class="btn2" id="zurueck" style="background:transparent;color:#fff;border-color:#fff">Zurück</button><button class="btn" id="weiter" style="background:#fff;color:var(--pink)">${S.akt<STOPS.length-1?'Abgehakt, weiter':'Tour beenden'}</button></div>`;
-  $('weiter').onclick=()=>{S.done[S.akt]=true;if(S.akt<STOPS.length-1){S.akt++;toast(`Weiter zu: ${STOPS[S.akt].n}`)}else toast('Tour geschafft, ihr Puppen!');sync('akt','done');renderTour();updMap()};
+  $('weiter').onclick=()=>{S.done[S.akt]=true;if(S.akt<STOPS.length-1){if(OPEN)OPEN[S.akt]=false;S.akt++;if(OPEN){OPEN[S.akt]=true;saveOpen()}toast(`Weiter zu: ${STOPS[S.akt].n}`)}else toast('Tour geschafft, ihr Puppen!');sync('akt','done');renderTour();updMap()};
   $('zurueck').onclick=()=>{if(S.akt>0){S.akt--;sync('akt');renderTour();updMap()}}}
 function renderPrep(){const g=GUIDES.includes(ME);$('prep').classList.toggle('hidden',!g);if(!g)return;
   const n=STOPS.filter((_,i)=>PREP[i]).length;$('prepBar').style.width=n/STOPS.length*100+'%';
@@ -440,8 +461,8 @@ function renderPrep(){const g=GUIDES.includes(ME);$('prep').classList.toggle('hi
 const fotoCount=i=>Object.values(FOTOS).filter(f=>f.stop===i).length;
 function renderStops(){const guide=GUIDES.includes(ME);
   $('stops').innerHTML=STOPS.map((s,i)=>{const gk=s.gim,m=S.meter[i]??5;
-  return `<article class="card stop ${S.done[i]?'done':''} ${i===S.akt?'akt':''}"><div class="zeit">${esc(s.t)}</div><div>
-   <h3>${i+1}. ${esc(s.n)}</h3><div class="muted">${esc(s.k)}</div>
+  const auf=isOpen(i);
+  return `<article class="card stop ${S.done[i]?'done':''} ${i===S.akt?'akt':''} ${auf?'':'zu'}" id="st${i}"><button class="kopf" data-tog="${i}" aria-expanded="${auf}"><span class="zeit">${esc(s.t)}</span><span><span class="ttl">${i+1}. ${esc(s.n)}</span><span class="muted" style="display:block">${esc(s.k)}</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button><div class="inhalt">
    <details ${guide?'open':''}><summary>${guide?'Euer Text zum Vorlesen':'Was Jojo & Anna erzählen'}</summary><div class="guide">${esc(s.g)}${guide?`<label style="display:flex;gap:10px;align-items:center;margin-top:8px;font-weight:800;min-height:44px"><input type="checkbox" data-prep="${i}" ${PREP[i]?'checked':''} style="width:24px;height:24px;accent-color:var(--pink)"> Sitzt</label>`:''}</div></details>
    <div class="gim"><b class="cond">Puppen-Mission: ${esc(gk.t)}</b>${esc(gk.x)}
     ${gk.meter?`<div class="muted" style="margin-top:6px">${esc(gk.meter)} von 1 bis 10</div><div class="meter"><input type="range" min="1" max="10" value="${m}" data-meter="${i}" aria-label="${esc(gk.meter)}"><output id="mo${i}">${m}</output></div>`:''}
@@ -451,12 +472,19 @@ function renderStops(){const guide=GUIDES.includes(ME);
    ${s.foto?`<div class="gim foto"><b class="cond">Foto-Challenge</b>${esc(s.foto)}<div class="links"><button class="btn" data-foto="${i}">Foto hochladen</button><span class="tag" id="fc${i}">${fotoCount(i)} Fotos</span></div></div>`:''}
    <div class="links"><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.q)}&travelmode=${s.taxi?'driving':'walking'}" target="_blank" rel="noopener">${s.taxi?'Taxi-Strecke':'Hinlaufen'}</a>${chef()?`<button class="btn2" data-hier="${i}">Wir sind hier</button>`:''}</div>
   </div></article>`}).join('')}
+let OPEN=null;try{OPEN=JSON.parse(localStorage.getItem('pp-open'))}catch(e){}
+const isOpen=i=>OPEN?!!OPEN[i]:i===S.akt;
+const saveOpen=()=>{try{localStorage.setItem('pp-open',JSON.stringify(OPEN))}catch(e){}};
+function setOpen(i,v){if(!OPEN){OPEN={};STOPS.forEach((_,k)=>OPEN[k]=isOpen(k))}OPEN[i]=v;saveOpen();const el=$('st'+i);if(el){el.classList.toggle('zu',!v);el.querySelector('.kopf').setAttribute('aria-expanded',v)}}
+$('alleAuf').onclick=()=>STOPS.forEach((_,i)=>setOpen(i,true));
+$('alleZu').onclick=()=>STOPS.forEach((_,i)=>setOpen(i,false));
 $('stops').addEventListener('change',e=>{const g=e.target.dataset.gim,p=e.target.dataset.prep;
   if(p!=null){PREP[p]=e.target.checked;try{localStorage.setItem('pp-prep',JSON.stringify(PREP))}catch(x){}renderPrep()}
   if(g!=null){S.gim[g]=e.target.checked;sync('gim');if(e.target.checked)toast('Mission erfüllt, Puppe!')}});
 $('stops').addEventListener('input',e=>{const m=e.target.dataset.meter;if(m!=null){S.meter[m]=+e.target.value;$('mo'+m).textContent=e.target.value;sync('meter')}});
 let timerH=null;
 $('stops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tog!=null){const i=+b.dataset.tog;setOpen(i,!isOpen(i));return}
   if(b.dataset.go)show(b.dataset.go);
   if(b.dataset.foto!=null){FSTOP=+b.dataset.foto;$('fIn').click()}
   if(b.dataset.timer!=null){const i=+b.dataset.timer;let n=STOPS[i].gim.timer;clearInterval(timerH);$('uhr'+i).textContent=n;
@@ -504,12 +532,25 @@ $('lbShare').onclick=async()=>{try{const file=await lbFile();if(navigator.canSha
 $('lbDel').onclick=()=>{if(fotoRef&&!LB.startsWith('l'))fotoRef.child(LB).remove();else{delete FOTOS[LB];fotosChanged()}$('lb').classList.add('hidden');toast('Foto gelöscht')};
 
 /* ---------- SPIELE ---------- */
-let spinning=false;
-$('radBtn').onclick=()=>{if(spinning)return;spinning=true;const ziel=CREW[Math.floor(Math.random()*CREW.length)],auf=AUFGABEN[Math.floor(Math.random()*AUFGABEN.length)];
-  let n=0;const steps=22+Math.floor(Math.random()*8);$('radAuf').textContent='…';
-  const tick=()=>{$('radName').textContent=CREW[n%CREW.length].kurz;n++;
-    if(n<steps)setTimeout(tick,40+n*n*0.6);else{$('radName').textContent=ziel.kurz;$('radAuf').textContent=`${ziel.kurz} ${auf}`;spinning=false}};
-  tick()};
+let spinning=false,rot=0;
+const FARBEN=[['#e8097f','#fff'],['#141414','#fff'],['#ffd1e6','#141414']];
+(function drawRad(){const N=CREW.length,seg=360/N,R=150,P=Math.PI/180;let h='<circle r="156" fill="#fff"/><circle r="153" fill="#e8097f"/>';
+  CREW.forEach((c,i)=>{const a0=(i*seg-90)*P,a1=((i+1)*seg-90)*P,[bg,fg]=FARBEN[i%3];
+    const x0=R*Math.cos(a0),y0=R*Math.sin(a0),x1=R*Math.cos(a1),y1=R*Math.sin(a1),m=(i+.5)*seg;
+    h+=`<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${bg}" stroke="#fff" stroke-width="2"/>`;
+    const links=m>180,fs=c.kurz.length>7?15:18;
+    h+=links?`<g transform="rotate(${m+90})"><text x="${-(R-14)}" y="0" fill="${fg}" font-family="Fredoka,sans-serif" font-weight="700" font-size="${fs}" text-anchor="start" dominant-baseline="central">${esc(c.kurz)}</text></g>`
+      :`<g transform="rotate(${m-90})"><text x="${R-14}" y="0" fill="${fg}" font-family="Fredoka,sans-serif" font-weight="700" font-size="${fs}" text-anchor="end" dominant-baseline="central">${esc(c.kurz)}</text></g>`});
+  for(let i=0;i<N;i++){const a=(i*seg-90)*P;h+=`<circle cx="${(R+1.5)*Math.cos(a)}" cy="${(R+1.5)*Math.sin(a)}" r="3.2" fill="#fff"/>`}
+  $('scheibe').innerHTML=h})();
+function drehen(){if(spinning)return;spinning=true;$('radSek').classList.remove('gewinn');
+  const N=CREW.length,seg=360/N,k=Math.floor(Math.random()*N),ziel=CREW[k],auf=AUFGABEN[Math.floor(Math.random()*AUFGABEN.length)];
+  const jitter=(Math.random()-.5)*seg*.6,target=((360-(k+.5)*seg+jitter)%360+360)%360,cur=((rot%360)+360)%360;
+  rot+=360*6+((target-cur)+360)%360;$('scheibe').style.transform=`rotate(${rot}deg)`;
+  $('radName').textContent='…';$('radAuf').textContent='Das Rad dreht sich …';
+  const fertig=()=>{$('radName').textContent=ziel.name;$('radAuf').textContent=`${ziel.kurz} ${auf}`;$('radSek').classList.add('gewinn');spinning=false;try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)fertig();else setTimeout(fertig,5300)}
+$('radBtn').onclick=drehen;$('nabe').onclick=drehen;
 function bingoWins(){const on=new Set(S.bingoOn),L=[];for(let r=0;r<4;r++)L.push([0,1,2,3].map(c=>r*4+c));for(let c=0;c<4;c++)L.push([0,1,2,3].map(r=>r*4+c));L.push([0,5,10,15],[3,6,9,12]);
   return L.filter(l=>l.every(i=>on.has(i)))}
 function renderBingo(){const w=new Set(bingoWins().flat());
